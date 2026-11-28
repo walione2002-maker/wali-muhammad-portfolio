@@ -1,51 +1,45 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, ShieldCheck } from 'lucide-react';
 import { PROJECTS } from '@/data/projects';
 import { getProjectJsonLd, SITE_URL } from '@/lib/seo';
-import { ArrowLeft, ExternalLink, Github, ArrowRight, ShieldCheck, Zap } from 'lucide-react';
-import { StudioDisplayMockup } from '@/components/dom/StudioDisplayMockup';
+import { Navbar } from '@/components/dom/Navbar';
 import { SiteFooter } from '@/components/dom/SiteFooter';
 
 interface Props {
-  params: {
-    slug: string;
-  };
+  params: { slug: string };
 }
 
 export function generateStaticParams() {
-  return PROJECTS.map((project) => ({
-    slug: project.id,
-  }));
+  return PROJECTS.map((project) => ({ slug: project.id }));
 }
 
 export function generateMetadata({ params }: Props): Metadata {
   const project = PROJECTS.find((p) => p.id === params.slug);
   if (!project) return {};
 
-  const title = `${project.title} | Case Study by Wali Muhammad`;
-  const description = `${project.tagline}. Detailed frontend and architecture case study covering technical challenge, implementation, and verified live performance.`;
+  const title = `${project.title} — Case Study`;
+  const description = `${project.tagline}. ${project.description}`;
   const url = `${SITE_URL}/work/${project.id}`;
 
   return {
     title,
     description,
-    alternates: {
-      canonical: url,
-    },
+    alternates: { canonical: url },
     openGraph: {
       type: 'article',
       url,
-      title,
+      title: `${project.title} | Case Study by Wali Muhammad`,
       description,
-      siteName: 'Wali Muhammad — Web Developer Portfolio',
       images: [
         {
           url: project.image || '/og-image.png',
-          width: 1200,
-          height: 630,
-          alt: `${project.title} preview by Wali Muhammad`,
+          width: 1440,
+          height: 900,
+          alt: `${project.title} preview`,
         },
       ],
     },
@@ -54,16 +48,13 @@ export function generateMetadata({ params }: Props): Metadata {
       title,
       description,
       images: [project.image || '/og-image.png'],
-      creator: '@walione2002',
     },
   };
 }
 
 export default function ProjectCaseStudyPage({ params }: Props) {
   const projectIndex = PROJECTS.findIndex((p) => p.id === params.slug);
-  if (projectIndex === -1) {
-    notFound();
-  }
+  if (projectIndex === -1) notFound();
 
   const project = PROJECTS[projectIndex];
   const prevProject = projectIndex > 0 ? PROJECTS[projectIndex - 1] : PROJECTS[PROJECTS.length - 1];
@@ -77,69 +68,67 @@ export default function ProjectCaseStudyPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="min-h-screen bg-[#0B0D0C] text-[#F4F3EE] selection:bg-emerald-500 selection:text-black">
-        {/* Navigation Header */}
-        <header className="border-b border-white/10 bg-[#0B0D0C]/90 backdrop-blur-md sticky top-0 z-40 safe-top">
-          <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-            <Link
-              href="/#doors-section"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-white transition-colors"
+      <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#111110]">
+        <Navbar />
+
+        <main
+          id="main-content"
+          className="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-16"
+        >
+          {/* Breadcrumbs & Back Link */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <nav
+              aria-label="Breadcrumb"
+              className="text-xs font-mono text-[#73726B] flex flex-wrap items-center gap-2"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to the doors</span>
-            </Link>
+              <Link href="/" className="hover:text-[#111110] transition-colors">
+                Home
+              </Link>
+              <span>/</span>
+              <Link href="/work" className="hover:text-[#111110] transition-colors">
+                Work
+              </Link>
+              <span>/</span>
+              <span className="text-[#C84B28] font-medium truncate">{project.title}</span>
+            </nav>
 
             <Link
-              href="/"
-              className="text-xs sm:text-sm font-bold text-[#F4F3EE] tracking-tight hover:text-emerald-400 transition-colors"
+              href="/work"
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#52524C] hover:text-[#111110] transition-colors"
             >
-              WALI MUHAMMAD · PORTFOLIO
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>All Projects</span>
             </Link>
           </div>
-        </header>
 
-        {/* Main Content Area */}
-        <main className="max-w-5xl mx-auto px-6 md:px-12 py-12 sm:py-20">
-          {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="mb-6 text-xs font-mono text-zinc-500 flex flex-wrap items-center gap-2">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/#doors-section" className="hover:text-white transition-colors">Chambers</Link>
-            <span>/</span>
-            <span className="text-emerald-400 truncate">{project.title}</span>
-          </nav>
-
-          {/* Project Title & Category */}
-          <div className="mb-12 border-b border-white/10 pb-10">
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="px-3 py-1 text-xs font-mono uppercase tracking-wider bg-white/[0.06] border border-white/10 text-emerald-400 rounded-md">
-                {project.category}
-              </span>
-              <span className="text-xs font-mono text-zinc-400">
-                Year {project.year} · {project.role}
-              </span>
+          {/* Case Header */}
+          <header className="pb-8 border-b border-[#E2DFD6]">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono uppercase tracking-wider text-[#73726B] mb-3">
+              <span className="text-[#C84B28] font-semibold">{project.category}</span>
+              <span>·</span>
+              <span>{project.year}</span>
+              <span>·</span>
+              <span>{project.role}</span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#F4F3EE] mb-4">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.06] text-[#111110]">
               {project.title}
             </h1>
 
-            <p className="text-lg sm:text-2xl text-zinc-300 font-light leading-relaxed max-w-3xl">
+            <p className="mt-4 text-lg sm:text-xl text-[#52524C] leading-relaxed max-w-3xl">
               {project.tagline}
             </p>
 
-            {/* Quick Live Link Action Rail */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            {/* Primary Actions */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#F4F3EE] text-[#0B0D0C] pl-6 pr-2 py-2 rounded-full font-semibold text-sm inline-flex items-center gap-3 hover:scale-105 active:scale-95 transition-transform shadow-lg group cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-full bg-[#111110] text-[#F7F6F2] hover:bg-[#C84B28] text-sm font-medium transition-colors"
               >
                 <span>Visit Live Website</span>
-                <span className="w-8 h-8 rounded-full bg-[#0B0D0C] text-[#F4F3EE] flex items-center justify-center group-hover:rotate-45 transition-transform">
-                  <ExternalLink className="w-4 h-4" />
-                </span>
+                <ArrowUpRight className="w-4 h-4" />
               </a>
 
               {project.githubUrl && (
@@ -147,169 +136,163 @@ export default function ProjectCaseStudyPage({ params }: Props) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 border border-white/15 bg-white/[0.04] text-zinc-300 hover:text-white hover:border-white/30 rounded-full font-mono text-xs uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-full bg-white border border-[#D8D4CA] hover:border-[#111110] text-[#111110] text-sm font-medium transition-colors"
                 >
-                  <Github className="w-4 h-4 shrink-0" />
-                  <span>Inspect Source Code</span>
+                  <Github className="w-4 h-4" />
+                  <span>GitHub Repository</span>
                 </a>
               )}
             </div>
-          </div>
+          </header>
 
-          {/* 3D Apple Studio Display Mockup Showcase Frame */}
-          <div className="mb-16">
-            <StudioDisplayMockup
-              image={project.image}
-              title={project.title}
-              liveUrl={project.liveUrl}
-              priority
-            />
-          </div>
-
-          {/* Performance & Impact Highlight Box */}
-          <div className="mb-16 p-6 sm:p-8 bg-white/[0.03] border border-white/10 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-white/[0.05] border border-white/10 text-amber-400 rounded-xl shrink-0">
-                <Zap className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="text-xs font-mono uppercase tracking-widest text-zinc-400 block mb-1">
-                  Engineered Performance &amp; Client Impact
-                </span>
-                <span className="text-lg sm:text-xl font-bold text-[#F4F3EE] block">
-                  {project.impactMetric}
-                </span>
-              </div>
+          {/* Clean Full-Color Preview Frame */}
+          <div className="my-10 rounded-2xl overflow-hidden border border-[#E2DFD6] bg-white shadow-[0_12px_36px_rgba(17,17,16,0.06)]">
+            <div className="px-4 py-2.5 border-b border-[#E2DFD6] bg-[#F7F6F2] flex items-center justify-between text-xs font-mono text-[#52524C]">
+              <span className="inline-flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#15803D]" />
+                <span>{project.displayUrl}</span>
+              </span>
+              <span className="text-[#15803D] inline-flex items-center gap-1">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Live Deployment</span>
+              </span>
             </div>
 
-            <div className="text-xs font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/25 px-3.5 py-1.5 rounded-full flex items-center gap-2 self-start sm:self-auto">
-              <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>Production Verified</span>
+            <div className="relative aspect-[16/10] w-full bg-[#EFECE5]">
+              <Image
+                src={project.image}
+                alt={`${project.title} production interface`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 960px"
+                className="object-cover object-top"
+                unoptimized
+              />
             </div>
           </div>
 
-          {/* Case Study Core Editorial Breakdown */}
-          <div className="space-y-14 text-zinc-300 leading-relaxed font-light text-base sm:text-lg">
-            {project.context && (
-              <section aria-labelledby="section-context">
-                <div className="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">
-                  01 / Commercial Context &amp; Objective
-                </div>
-                <h2 id="section-context" className="font-bold text-2xl sm:text-3xl text-[#F4F3EE] mb-4">
-                  The Business Landscape
-                </h2>
-                <p>{project.context}</p>
-              </section>
-            )}
-
-            <section aria-labelledby="section-challenge">
-              <div className="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">
-                02 / Technical Challenge
+          {/* Key Outcome Callout */}
+          <div className="mb-12 p-5 sm:p-6 rounded-2xl bg-white border border-[#E2DFD6] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[#73726B] mb-1">
+                Delivered Capabilities
               </div>
-              <h2 id="section-challenge" className="font-bold text-2xl sm:text-3xl text-[#F4F3EE] mb-4">
-                Engineering Constraints &amp; Friction Points
-              </h2>
-              <p>{project.challenge}</p>
+              <div className="text-base sm:text-lg font-bold text-[#111110]">
+                {project.impactMetric}
+              </div>
+            </div>
+            <span className="text-xs font-mono text-[#15803D] bg-[#F0FDF4] border border-[#BBF7D0] px-3 py-1.5 rounded-full self-start sm:self-auto shrink-0">
+              Verified Production URL
+            </span>
+          </div>
+
+          {/* Structured Editorial Breakdown */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <section className="p-6 rounded-2xl bg-white border border-[#E2DFD6]">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#C84B28] font-semibold mb-2">
+                01 / Context
+              </div>
+              <h2 className="text-xl font-bold text-[#111110] mb-2.5">Project Background</h2>
+              <p className="text-sm sm:text-base text-[#52524C] leading-relaxed">
+                {project.context}
+              </p>
             </section>
 
-            <section aria-labelledby="section-solution">
-              <div className="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">
-                03 / Engineering Solution
+            <section className="p-6 rounded-2xl bg-white border border-[#E2DFD6]">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#C84B28] font-semibold mb-2">
+                02 / Challenge
               </div>
-              <h2 id="section-solution" className="font-bold text-2xl sm:text-3xl text-[#F4F3EE] mb-4">
-                Architecture &amp; Implementation
-              </h2>
-              <p>{project.solution}</p>
+              <h2 className="text-xl font-bold text-[#111110] mb-2.5">Engineering Constraints</h2>
+              <p className="text-sm sm:text-base text-[#52524C] leading-relaxed">
+                {project.challenge}
+              </p>
             </section>
 
-            {project.decision && (
-              <section aria-labelledby="section-decision">
-                <div className="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">
-                  04 / Architectural Decision
-                </div>
-                <h2 id="section-decision" className="font-bold text-2xl sm:text-3xl text-[#F4F3EE] mb-4">
-                  The Trade-Off &amp; Strategic Judgment
-                </h2>
-                <p>{project.decision}</p>
-              </section>
-            )}
+            <section className="p-6 rounded-2xl bg-white border border-[#E2DFD6]">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#15803D] font-semibold mb-2">
+                03 / Solution
+              </div>
+              <h2 className="text-xl font-bold text-[#111110] mb-2.5">Implementation</h2>
+              <p className="text-sm sm:text-base text-[#52524C] leading-relaxed">
+                {project.solution}
+              </p>
+            </section>
 
-            <section aria-labelledby="section-stack" className="pt-8 border-t border-white/10">
-              <div className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-2">
-                05 / Technology Foundation
+            <section className="p-6 rounded-2xl bg-white border border-[#E2DFD6]">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#111110] font-semibold mb-2">
+                04 / Architectural Choice
               </div>
-              <h2 id="section-stack" className="font-bold text-2xl sm:text-3xl text-[#F4F3EE] mb-6">
-                Tools, Frameworks &amp; Protocols
-              </h2>
-              <div className="flex flex-wrap gap-2.5">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3.5 py-1.5 bg-white/[0.05] border border-white/10 font-mono text-xs text-zinc-300 rounded-md"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              <h2 className="text-xl font-bold text-[#111110] mb-2.5">Technical Decision</h2>
+              <p className="text-sm sm:text-base text-[#52524C] leading-relaxed">
+                {project.decision}
+              </p>
             </section>
           </div>
 
-          {/* Next / Previous Project Navigation */}
-          <div className="mt-20 pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Tech Stack */}
+          <section className="mt-10 p-6 rounded-2xl bg-white border border-[#E2DFD6]">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#73726B] font-semibold mb-3">
+              Technology Stack
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {project.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1.5 rounded-lg bg-[#F7F6F2] border border-[#E2DFD6] text-xs font-mono text-[#111110]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </section>
+
+          {/* Prev / Next Navigation */}
+          <div className="mt-12 pt-8 border-t border-[#E2DFD6] grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link
               href={`/work/${prevProject.id}`}
-              className="p-6 bg-white/[0.03] border border-white/10 hover:border-white/30 rounded-2xl transition-all group text-left"
+              className="p-5 rounded-2xl bg-white border border-[#E2DFD6] hover:border-[#111110] transition-colors group"
             >
-              <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-1">
-                ← Previous Project
+              <span className="text-xs font-mono text-[#73726B] block mb-1">
+                ← Previous Case Study
               </span>
-              <span className="font-bold text-lg text-[#F4F3EE] group-hover:text-emerald-400 transition-colors truncate block">
+              <span className="text-base sm:text-lg font-bold text-[#111110] group-hover:text-[#C84B28] transition-colors block truncate">
                 {prevProject.title}
               </span>
             </Link>
 
             <Link
               href={`/work/${nextProject.id}`}
-              className="p-6 bg-white/[0.03] border border-white/10 hover:border-white/30 rounded-2xl transition-all text-left sm:text-right group"
+              className="p-5 rounded-2xl bg-white border border-[#E2DFD6] hover:border-[#111110] transition-colors sm:text-right group"
             >
-              <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-1">
-                Next Project →
+              <span className="text-xs font-mono text-[#73726B] block mb-1">
+                Next Case Study →
               </span>
-              <span className="font-bold text-lg text-[#F4F3EE] group-hover:text-emerald-400 transition-colors truncate block">
+              <span className="text-base sm:text-lg font-bold text-[#111110] group-hover:text-[#C84B28] transition-colors block truncate">
                 {nextProject.title}
               </span>
             </Link>
           </div>
 
-          {/* Consultation CTA Banner */}
-          <div className="mt-16 p-8 sm:p-12 bg-white/[0.03] border border-white/10 rounded-3xl text-center">
-            <h3 className="font-bold text-2xl sm:text-4xl text-[#F4F3EE] tracking-tight mb-4">
-              Need a Similar Digital Product?
-            </h3>
-            <p className="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-8 font-light leading-relaxed">
-              Available for commercial web development, quantitative FinTech applications, and custom spatial 3D WebGL interfaces.
-            </p>
+          {/* Consultation CTA */}
+          <div className="mt-12 p-8 sm:p-10 rounded-2xl bg-[#111110] text-[#F7F6F2] flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                Building something similar?
+              </h3>
+              <p className="mt-2 text-sm sm:text-base text-[#B8B5AC] max-w-xl">
+                Share your requirements and I&apos;ll send over a clear scope and timeline within
+                24 hours.
+              </p>
+            </div>
             <Link
-              href="/#contact"
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#F4F3EE] text-[#0B0D0C] rounded-full font-semibold text-sm hover:scale-105 active:scale-95 transition-transform shadow-xl"
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#C84B28] hover:bg-[#AE3D1D] text-white text-sm font-semibold shrink-0 transition-colors"
             >
-              <span>Schedule Direct Project Inquiry</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
+              <span>Start a Project</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </main>
-
-        {/* Fixed Bottom-Left "← Back to the doors" Button */}
-        <Link
-          href="/#doors-section"
-          className="fixed bottom-6 left-6 sm:bottom-8 sm:left-10 z-50 bg-[#141716]/95 hover:bg-[#1E2321] text-[#F4F3EE] border border-white/15 pl-2.5 pr-5 py-2 rounded-full shadow-[0_15px_40px_rgba(0,0,0,0.8)] backdrop-blur-md inline-flex items-center gap-3 text-xs sm:text-sm font-medium transition-all hover:scale-105 active:scale-95"
-          aria-label="Return to the architectural doors lineup"
-        >
-          <span className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs">
-            <ArrowLeft className="w-3.5 h-3.5 text-zinc-200" />
-          </span>
-          <span>Back to the doors</span>
-        </Link>
 
         <SiteFooter />
       </div>

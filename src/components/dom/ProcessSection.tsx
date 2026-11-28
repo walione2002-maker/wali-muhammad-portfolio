@@ -1,119 +1,137 @@
-'use client';
-
 import React from 'react';
-
-interface ProcessStep {
-  step: string;
-  phase: string;
-  title: string;
-  description: string;
-  details: string[];
-}
-
-const STEPS: ProcessStep[] = [
-  {
-    step: '01',
-    phase: 'Discovery & Planning',
-    title: 'Architecture & Performance Planning',
-    description:
-      'Before writing code, we align on commercial goals, technical requirements, target conversion paths, and performance budgets.',
-    details: [
-      'Technical requirements & API specifications',
-      'Information architecture & conversion funnel mapping',
-      'Performance budgeting (Core Web Vitals targets)',
-      'Tech stack selection tailored to long-term scale',
-    ],
-  },
-  {
-    step: '02',
-    phase: 'Production Engineering',
-    title: 'Component Architecture & Responsive Motion',
-    description:
-      'Translating product designs into clean Next.js 14 code with strict TypeScript safety, accessible UI primitives, and zero-jank interaction design.',
-    details: [
-      'Strict TypeScript implementation with zero loose any types',
-      'Mobile-first responsive styling and iOS viewport optimization',
-      'Semantic HTML5 structure and WCAG 2.2 AA accessibility',
-      'Continuous staging environments for client review',
-    ],
-  },
-  {
-    step: '03',
-    phase: 'Optimization & Handoff',
-    title: 'Edge Deployment & Global Launch',
-    description:
-      'Rigorous end-to-end testing across physical mobile and desktop devices, technical SEO verification, and sub-second edge deployment.',
-    details: [
-      'Automated production build checks and bundle optimization',
-      'Rich JSON-LD structured data and social Open Graph tags',
-      'Global edge distribution via Cloudflare Pages and Vercel',
-      'Complete code repository handoff and documentation',
-    ],
-  },
-];
+import Link from 'next/link';
+import { ArrowUpRight, Check } from 'lucide-react';
+import { SERVICE_PILLARS, PROCESS_STEPS } from '@/data/projects';
 
 export function ProcessSection() {
   return (
     <section
-      id="process"
-      className="relative max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-12 sm:py-16 lg:py-20 z-10"
-      aria-labelledby="process-title"
+      id="services"
+      aria-labelledby="services-heading"
+      className="py-16 sm:py-24 bg-[#EFECE5] text-[#111110] border-y border-[#E2DFD6]"
     >
-      {/* Section Header (Centered on mobile, left on desktop) */}
-      <div className="mb-10 sm:mb-14 lg:mb-16 text-center lg:text-left">
-        <div className="text-[11px] sm:text-xs font-mono tracking-[0.25em] uppercase text-[#888888] mb-3 sm:mb-4">
-          04 / Working Process
-        </div>
-        <h2
-          id="process-title"
-          className="font-display font-extrabold text-4xl xs:text-5xl sm:text-7xl lg:text-8xl text-[#E8E4DE] tracking-tight leading-[0.95] uppercase"
-        >
-          How<br />I Work
-        </h2>
-        <p className="text-[#B8B8B8] text-sm xs:text-base sm:text-xl mt-4 sm:mt-6 max-w-2xl font-light leading-relaxed mx-auto lg:mx-0">
-          A disciplined, transparent delivery framework designed to give remote founders, agencies, and enterprise clients predictable outcomes.
-        </p>
-      </div>
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Capabilities Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
+          <div>
+            <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#C84B28] font-semibold mb-2.5">
+              02 / Services &amp; Process
+            </div>
+            <h2
+              id="services-heading"
+              className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#111110]"
+            >
+              What I build &amp;{' '}
+              <span className="font-serif italic font-normal text-[#52524C]">
+                how it ships.
+              </span>
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-[#52524C] max-w-2xl leading-relaxed">
+              Practical engineering focused on conversion, maintainability, and fast real-device
+              performance — without unnecessary complexity.
+            </p>
+          </div>
 
-      {/* 3-Step Process Grid (Stacked on mobile, 3-col on lg) */}
-      <div className="border-t border-[#1C1C1C] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#1C1C1C]">
-        {STEPS.map((s) => (
-          <div
-            key={s.step}
-            className="py-10 sm:py-12 lg:py-14 lg:px-8 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between"
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-white border border-[#D8D4CA] hover:border-[#111110] text-sm font-medium text-[#111110] transition-colors self-start lg:self-end shrink-0"
           >
-            <div>
-              <div className="flex items-baseline justify-between mb-6 sm:mb-8">
-                <span className="font-display font-extrabold text-3xl sm:text-4xl text-[#555555]">
-                  {s.step}
-                </span>
-                <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-[#FF4D00]">
-                  {s.phase}
-                </span>
+            <span>Detailed Service Breakdown</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        {/* 3 Core Service Pillars */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {SERVICE_PILLARS.map((pillar) => (
+            <div
+              key={pillar.id}
+              className="bg-white border border-[#E2DFD6] rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_4px_16px_rgba(17,17,16,0.02)]"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-5">
+                  <span className="text-xs font-mono font-bold text-[#C84B28] tracking-widest">
+                    SERVICE {pillar.number}
+                  </span>
+                  <span className="text-[11px] font-mono text-[#73726B] bg-[#F7F6F2] px-2.5 py-1 rounded border border-[#E2DFD6]">
+                    Production Ready
+                  </span>
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111110] mb-3">
+                  {pillar.title}
+                </h3>
+
+                <p className="text-sm text-[#52524C] leading-relaxed mb-6">
+                  {pillar.summary}
+                </p>
+
+                <ul className="space-y-2.5 pt-5 border-t border-[#EFECE5] m-0 p-0 list-none">
+                  {pillar.deliverables.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-[#111110]"
+                    >
+                      <Check className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-[#E8E4DE] tracking-tight mb-3 sm:mb-4 text-center sm:text-left">
-                {s.title}
-              </h3>
-
-              <p className="text-[#B8B8B8] text-sm sm:text-base leading-relaxed font-light mb-6 sm:mb-8 text-left">
-                {s.description}
-              </p>
-            </div>
-
-            <ul className="space-y-2 sm:space-y-2.5 border-t border-[#1C1C1C] pt-6 m-0 p-0 list-none text-left">
-              {s.details.map((item) => (
-                <li
-                  key={item}
-                  className="text-xs sm:text-sm font-mono text-[#999999] flex items-baseline gap-2.5"
+              <div className="mt-7 pt-4 border-t border-[#EFECE5] flex items-center justify-between gap-3">
+                <span className="text-[11px] font-mono text-[#73726B] leading-snug">
+                  {pillar.idealFor}
+                </span>
+                <a
+                  href="#contact"
+                  className="text-xs font-semibold text-[#111110] hover:text-[#C84B28] inline-flex items-center gap-1 shrink-0 transition-colors min-h-[36px]"
                 >
-                  <span className="text-[#555555] select-none shrink-0">/</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+                  <span>Inquire</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* 3-Step Delivery Process Strip */}
+        <div
+          id="process"
+          className="mt-10 bg-white border border-[#E2DFD6] rounded-2xl overflow-hidden"
+        >
+          <div className="px-6 py-4 border-b border-[#EFECE5] flex flex-wrap items-center justify-between gap-2 bg-[#F7F6F2]">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#52524C] font-semibold">
+              3-Step Delivery Process
+            </span>
+            <span className="text-xs font-mono text-[#73726B]">
+              Remote-friendly · Clear milestones
+            </span>
           </div>
-        ))}
+
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#EFECE5]">
+            {PROCESS_STEPS.map((step) => (
+              <div key={step.step} className="p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-2xl font-bold text-[#D8D4CA] font-mono">
+                      {step.step}
+                    </span>
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#C84B28] font-semibold">
+                      {step.phase}
+                    </span>
+                  </div>
+                  <h4 className="text-lg font-bold text-[#111110] mb-2">{step.title}</h4>
+                  <p className="text-sm text-[#52524C] leading-relaxed">{step.description}</p>
+                </div>
+
+                <div className="mt-5 pt-3 border-t border-[#EFECE5] text-xs font-mono text-[#73726B]">
+                  Output: <span className="text-[#111110] font-medium">{step.deliverable}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

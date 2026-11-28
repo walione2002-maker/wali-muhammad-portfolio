@@ -1,345 +1,205 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FLIP_ROLES } from '@/data/projects';
-import { usePortfolioStore } from '@/store/usePortfolioStore';
+import React, { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { PROJECTS } from '@/data/projects';
+import { SITE_CONFIG } from '@/lib/constants';
+
+const FEATURED_PREVIEW_IDS = ['zelvyn-flagship', 'corpassion-events', 'resume-australia'];
 
 export function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [activeRoleIndex, setActiveRoleIndex] = useState(0);
-  const [imageError, setImageError] = useState(false);
-  const [isInView, setIsInView] = useState(true);
-
-  const setProjectModalOpen = usePortfolioStore((s) => s.setProjectModalOpen);
-
-  // Monitor visibility so 3D split-flap rotation is paused when scrolled offscreen
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInView(entry.isIntersecting);
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  // Split-flap auto-rotation every 2500ms, paused when out of viewport
-  useEffect(() => {
-    if (!isInView) return;
-    const timer = setInterval(() => {
-      setActiveRoleIndex((prev) => (prev + 1) % FLIP_ROLES.length);
-    }, 2500);
-    return () => clearInterval(timer);
-  }, [isInView]);
-
-  const handleManualFlip = () => {
-    setActiveRoleIndex((prev) => (prev + 1) % FLIP_ROLES.length);
-  };
-
-  const handleStartProject = () => {
-    setProjectModalOpen(true, 'Web & E-Commerce');
-    const el = document.getElementById('contact');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleSeeWork = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (typeof window !== 'undefined' && window.__scrollToDoorsLineup) {
-      window.__scrollToDoorsLineup();
-      return;
-    }
-    const el = document.getElementById('doors-section') || document.getElementById('doors-lineup');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.location.href = '/#doors-section';
-    }
-  };
-
-  const currentRole = FLIP_ROLES[activeRoleIndex] || FLIP_ROLES[0];
+  const previewProjects = PROJECTS.filter((p) => FEATURED_PREVIEW_IDS.includes(p.id));
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activePreview = previewProjects[activeIndex] || previewProjects[0];
 
   return (
     <section
       id="hero"
-      ref={sectionRef}
-      aria-label="Wali Muhammad Portfolio Introduction"
-      className="min-h-screen pt-14 bg-[#F4F3EE] text-[#141413] flex flex-col justify-between relative overflow-hidden"
+      aria-label="Introduction"
+      className="bg-[#F7F6F2] text-[#111110] pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 border-b border-[#E2DFD6]"
     >
-      {/* 1. MAIN EDITORIAL CONTENT AREA (00:00 – 00:03) */}
-      <div className="max-w-[1380px] mx-auto w-full px-6 md:px-14 flex-1 grid grid-cols-1 lg:grid-cols-12 items-end pb-0 relative">
-        {/* Left Column (lg:col-span-7 self-center py-10 lg:py-16 z-20) */}
-        <div className="lg:col-span-7 self-center py-8 sm:py-12 z-20 flex flex-col items-start">
-          {/* Eyebrow (00:00) */}
-          <div className="text-xs md:text-sm font-medium text-[#141413]/80 mb-5 tracking-tight flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-            <span>• Independent Freelancer &amp; FinTech Architect</span>
-          </div>
-
-          {/* Giant Headline (00:00) */}
-          <h1 className="text-5xl sm:text-6xl md:text-[4.5rem] leading-[1.05] font-semibold tracking-[-0.035em] text-[#141413]">
-            <span className="block">Hi, I&apos;m Wali.</span>
-            <span className="block mt-1">I am a</span>
-          </h1>
-
-          {/* 3D HINGED ROLODEX / FLIP-BOARD PILL (00:00 – 00:02) */}
-          <div
-            onClick={handleManualFlip}
-            className="bg-[#181818] p-2.5 sm:p-3.5 rounded-[24px] sm:rounded-[30px] inline-block mt-4 mb-9 shadow-[0_22px_50px_rgba(0,0,0,0.22)] relative perspective-1200 cursor-pointer select-none group"
-            title="Click to flip role"
-          >
-            {/* Top Binder Post Left (Clasp locking white card) */}
-            <div className="absolute left-[22%] -top-3.5 w-2.5 sm:w-3 h-8 sm:h-9 -translate-x-1/2 rounded-full bg-gradient-to-b from-zinc-400 via-zinc-800 to-black border border-black/40 shadow-lg z-30 pointer-events-none">
-              <div className="absolute top-1 left-0.5 w-1 h-3 rounded-full bg-white/50 blur-[0.5px]" />
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Clear Positioning & Primary Actions */}
+          <div className="lg:col-span-7 flex flex-col items-start">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2DFD6] text-[11px] sm:text-xs font-mono text-[#52524C] mb-6 max-w-full">
+              <span className="w-2 h-2 rounded-full bg-[#15803D] shrink-0" />
+              <span className="truncate">Available for projects · Remote Worldwide</span>
             </div>
 
-            {/* Top Binder Post Right (Clasp locking white card) */}
-            <div className="absolute right-[22%] -top-3.5 w-2.5 sm:w-3 h-8 sm:h-9 translate-x-1/2 rounded-full bg-gradient-to-b from-zinc-400 via-zinc-800 to-black border border-black/40 shadow-lg z-30 pointer-events-none">
-              <div className="absolute top-1 left-0.5 w-1 h-3 rounded-full bg-white/50 blur-[0.5px]" />
-            </div>
-
-            {/* Stacked Card Edge Underneath (Thick card stack appearance) */}
-            <div className="absolute inset-x-3 -bottom-2 h-4 bg-[#E5E4DF] rounded-b-[20px] -z-10 border-t border-black/10 shadow-sm" />
-
-            {/* The Swinging White Card */}
-            <div
-              className="bg-[#F7F6F2] rounded-[18px] sm:rounded-[22px] px-8 sm:px-14 py-5 sm:py-7 min-w-[300px] sm:min-w-[500px] md:min-w-[560px] shadow-[0_12px_25px_rgba(0,0,0,0.28)] relative origin-top preserve-3d"
-              style={{
-                transform: 'rotateX(8deg) rotateZ(-0.8deg)',
-              }}
-            >
-              {/* Oblong Punched Hole Left */}
-              <div className="absolute left-[22%] top-0 -translate-x-1/2 w-5 sm:w-6 h-2.5 sm:h-3 rounded-b-full bg-[#181818] shadow-inner z-20 pointer-events-none" />
-
-              {/* Oblong Punched Hole Right */}
-              <div className="absolute right-[22%] top-0 translate-x-1/2 w-5 sm:w-6 h-2.5 sm:h-3 rounded-b-full bg-[#181818] shadow-inner z-20 pointer-events-none" />
-
-              {/* Horizontal Center Seam Line */}
-              <div className="absolute inset-x-0 top-1/2 h-[1px] bg-black/[0.08] z-20 pointer-events-none" />
-
-              {/* Mechanical Flapping Content with Spring Bounce */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeRoleIndex}
-                  initial={{ rotateX: -85, opacity: 0 }}
-                  animate={{
-                    rotateX: [-85, 14, 5, 8],
-                    opacity: 1,
-                  }}
-                  exit={{ rotateX: 85, opacity: 0 }}
-                  transition={{
-                    duration: 0.55,
-                    ease: [0.22, 1, 0.36, 1],
-                    times: [0, 0.65, 0.85, 1],
-                  }}
-                  style={{
-                    transformOrigin: '50% 0%',
-                  }}
-                  className="flex flex-col items-center justify-center preserve-3d"
-                >
-                  <span className="text-3xl sm:text-5xl md:text-[3.25rem] font-bold tracking-[-0.03em] text-[#141413] whitespace-nowrap text-center block">
-                    {currentRole.label}
-                  </span>
-                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mt-1 sm:mt-1.5 text-center block">
-                    {currentRole.badgeNote}
-                  </span>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* Bottom CTA Row (00:00 – 00:03) */}
-          <div className="flex flex-wrap items-center gap-6 mt-1">
-            {/* Primary Dark Pill Button */}
-            <button
-              onClick={handleStartProject}
-              className="bg-[#141413] text-[#F4F3EE] pl-6 pr-2 py-2 rounded-full inline-flex items-center gap-4 text-sm sm:text-base font-medium shadow-md hover:scale-105 active:scale-95 transition-transform cursor-pointer group"
-            >
-              <span>Start a project</span>
-              <span className="w-9 h-9 rounded-full bg-[#F4F3EE] text-[#141413] flex items-center justify-center transition-transform group-hover:rotate-45">
-                <ArrowUpRight className="w-4 h-4" />
+            <h1 className="text-[2.35rem] xs:text-[2.75rem] sm:text-[3.5rem] lg:text-[4rem] xl:text-[4.35rem] font-bold tracking-[-0.035em] leading-[1.05] text-[#111110]">
+              Full-Stack Web Developer building fast{' '}
+              <span className="font-serif italic font-normal text-[#C84B28]">
+                commercial digital products.
               </span>
-            </button>
+            </h1>
 
-            {/* Secondary Link */}
-            <a
-              href="#doors-section"
-              onClick={handleSeeWork}
-              className="text-sm sm:text-base font-medium text-[#141413] underline underline-offset-8 decoration-black/40 hover:decoration-black ml-2 cursor-pointer transition-colors"
-            >
-              See my work
-            </a>
+            <p className="mt-5 text-base sm:text-lg text-[#52524C] max-w-2xl leading-relaxed">
+              I&apos;m <strong className="font-semibold text-[#111110]">Wali Muhammad</strong> — a
+              web engineer and FinTech undergraduate at{' '}
+              <strong className="font-semibold text-[#111110]">FAST-NUCES Karachi</strong>. I
+              design and ship Next.js e-commerce storefronts, SaaS tools, and commercial websites
+              engineered for speed, mobile polish, and conversion.
+            </p>
+
+            {/* Primary CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
+              <a
+                href="#work"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[48px] rounded-full bg-[#111110] text-[#F7F6F2] hover:bg-[#C84B28] text-sm sm:text-base font-medium transition-colors w-full sm:w-auto"
+              >
+                <span>Explore Selected Work</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-white border border-[#D8D4CA] hover:border-[#111110] text-[#111110] text-sm sm:text-base font-medium transition-colors w-full sm:w-auto"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href={SITE_CONFIG.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2 py-2.5 min-h-[44px] text-sm font-mono text-[#52524C] hover:text-[#C84B28] transition-colors"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
-        </div>
 
-        {/* Right Column: Studio Cutout Standing Flush on Bottom (00:00 – 00:03) */}
-        <div className="lg:col-span-5 relative flex justify-center items-end self-end h-full pt-8 z-10">
-          <div className="relative w-full max-w-[440px] flex items-end justify-center select-none">
-            {/* Photo Cutout if available in public/ */}
-            {!imageError ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src="/wali-portrait.png"
-                alt="Wali Muhammad Cutout Portrait"
-                onError={() => setImageError(true)}
-                className="w-full max-h-[580px] object-cover object-bottom pointer-events-none drop-shadow-2xl"
-              />
-            ) : null}
-
-            {/* Realistic Studio-Lit Suited Architect Silhouette sitting FLUSH at bottom */}
-            {imageError && (
-              <svg
-                viewBox="0 0 460 620"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-full max-h-[580px] drop-shadow-2xl pointer-events-none"
-              >
-                <defs>
-                  <linearGradient id="charcoalSuit" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#252524" />
-                    <stop offset="45%" stopColor="#181817" />
-                    <stop offset="100%" stopColor="#0F0F0E" />
-                  </linearGradient>
-                  <linearGradient id="suitLapelLeft" x1="0%" y1="0%" x2="50%" y2="100%">
-                    <stop offset="0%" stopColor="#2F2F2D" />
-                    <stop offset="100%" stopColor="#181817" />
-                  </linearGradient>
-                  <linearGradient id="suitLapelRight" x1="100%" y1="0%" x2="50%" y2="100%">
-                    <stop offset="0%" stopColor="#2F2F2D" />
-                    <stop offset="100%" stopColor="#181817" />
-                  </linearGradient>
-                  <linearGradient id="crispShirt" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#FFFFFF" />
-                    <stop offset="100%" stopColor="#EFECE6" />
-                  </linearGradient>
-                  <linearGradient id="silkTie" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#3E4550" />
-                    <stop offset="100%" stopColor="#1C2128" />
-                  </linearGradient>
-                  <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#D8B49B" />
-                    <stop offset="100%" stopColor="#C49B83" />
-                  </linearGradient>
-                  <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#222220" />
-                    <stop offset="100%" stopColor="#121211" />
-                  </linearGradient>
-                </defs>
-
-                {/* Head & Neck */}
-                <ellipse cx="230" cy="180" rx="55" ry="68" fill="url(#skinGrad)" />
-                {/* Wavy Styled Hair */}
-                <path
-                  d="M165 175 C 160 100, 300 95, 295 175 C 295 190, 280 135, 230 130 C 180 135, 168 190, 165 175 Z"
-                  fill="url(#hairGrad)"
-                />
-                {/* Subtle Facial Details: Jawline, Ears */}
-                <ellipse cx="172" cy="185" rx="10" ry="16" fill="#C49B83" />
-                <ellipse cx="288" cy="185" rx="10" ry="16" fill="#C49B83" />
-                <path d="M210 230 L 210 295 L 250 295 L 250 230 Z" fill="#BA8E76" />
-
-                {/* Crisp White Shirt Collar */}
-                <path
-                  d="M202 288 L 230 355 L 258 288 L 246 278 L 230 298 L 214 278 Z"
-                  fill="url(#crispShirt)"
-                  stroke="#DDD8CE"
-                  strokeWidth="2"
-                />
-
-                {/* Silk Tie with Windsor Knot */}
-                <path d="M224 315 L 236 315 L 239 450 L 230 480 L 221 450 Z" fill="url(#silkTie)" />
-
-                {/* Tailored Dark Charcoal Blazer (Sits flush at bottom y = 620) */}
-                <path
-                  d="M70 620 L 105 380 C 135 320, 185 295, 210 290 L 230 410 L 250 290 C 275 295, 325 320, 355 380 L 390 620 Z"
-                  fill="url(#charcoalSuit)"
-                />
-
-                {/* Left Notched Lapel (Where the white arrow points!) */}
-                <path
-                  d="M190 292 L 230 435 L 195 390 L 140 325 Z"
-                  fill="url(#suitLapelLeft)"
-                  stroke="#333331"
-                  strokeWidth="2"
-                />
-
-                {/* Right Notched Lapel */}
-                <path
-                  d="M270 292 L 230 435 L 265 390 L 320 325 Z"
-                  fill="url(#suitLapelRight)"
-                  stroke="#333331"
-                  strokeWidth="2"
-                />
-
-                {/* Breast Welt Pocket with White Silk Pocket Square */}
-                <path d="M125 435 L 175 435" stroke="#333331" strokeWidth="3" />
-                <path d="M135 433 L 148 420 L 160 433 Z" fill="#FFFFFF" opacity="0.95" />
-
-                {/* Center Button and Seam line */}
-                <circle cx="230" cy="485" r="5" fill="#111110" stroke="#333331" strokeWidth="1.5" />
-                <path d="M230 492 L 230 620" stroke="#1F1F1E" strokeWidth="2.5" />
-              </svg>
-            )}
-
-            {/* WHITE HAND-DRAWN ARROW & ANNOTATION OVER THE SUIT (00:00 – 00:03) */}
-            <div className="absolute bottom-[24%] left-[10%] sm:left-[16%] z-30 pointer-events-none flex flex-col items-start select-none">
-              {/* Hand-Drawn Curved Arrow in crisp white ink pointing to lapel */}
-              <svg
-                width="74"
-                height="56"
-                viewBox="0 0 74 56"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="text-[#F4F3EE] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] ml-8 -mb-2"
-              >
-                <path
-                  d="M6 48 C 22 45, 42 34, 60 12"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M46 12 L 62 10 L 58 26"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-
-              {/* Hand-drawn editorial annotation label */}
-              <div className="bg-[#141413]/70 backdrop-blur-sm px-3.5 py-1.5 rounded-xl border border-white/20 shadow-lg">
-                <span className="font-serif italic font-semibold text-base sm:text-lg text-[#F4F3EE] tracking-tight leading-none block">
-                  My FinTech blazer
+          {/* Right Column: Interactive Live Deployment Showcase Dossier */}
+          <div className="lg:col-span-5 w-full">
+            <div className="bg-white border border-[#E2DFD6] rounded-2xl p-4 sm:p-5 shadow-[0_14px_40px_rgba(17,17,16,0.06)]">
+              {/* Top Switcher Bar */}
+              <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[#EFECE5]">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#52524C] font-semibold">
+                  Live Production Preview
                 </span>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-300 font-medium block mt-0.5">
-                  FAST-NUCES · 6 Live Sites
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#15803D] font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" />
+                  <span>200 OK · Live</span>
                 </span>
+              </div>
+
+              {/* Quick Project Switcher Tabs */}
+              <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#F7F6F2] rounded-xl mb-3.5 border border-[#E2DFD6]">
+                {previewProjects.map((proj, idx) => {
+                  const isActive = idx === activeIndex;
+                  const shortLabel =
+                    proj.id === 'zelvyn-flagship'
+                      ? 'ZELVYN'
+                      : proj.id === 'corpassion-events'
+                        ? 'Corpassion'
+                        : 'Resume AU';
+                  return (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      className={`py-2 px-2 rounded-lg text-xs font-medium transition-all truncate min-h-[36px] ${
+                        isActive
+                          ? 'bg-white text-[#111110] shadow-sm border border-[#E2DFD6] font-semibold'
+                          : 'text-[#52524C] hover:text-[#111110]'
+                      }`}
+                    >
+                      {shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Screenshot Window */}
+              <Link
+                href={`/work/${activePreview.id}`}
+                className="block relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-[#E2DFD6] bg-[#EFECE5] group"
+              >
+                <Image
+                  src={activePreview.image}
+                  alt={`${activePreview.title} live website screenshot`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 500px"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  unoptimized
+                />
+              </Link>
+
+              {/* Active Project Footer */}
+              <div className="mt-4 flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="font-semibold text-sm sm:text-base text-[#111110] truncate">
+                    {activePreview.title}
+                  </div>
+                  <div className="text-xs font-mono text-[#73726B] truncate mt-0.5">
+                    {activePreview.displayUrl}
+                  </div>
+                </div>
+
+                <a
+                  href={activePreview.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F7F6F2] hover:bg-[#111110] text-[#111110] hover:text-[#F7F6F2] border border-[#E2DFD6] text-xs font-medium shrink-0 transition-colors min-h-[38px]"
+                >
+                  <span>Visit</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+
+              {/* Verified Snapshot Points */}
+              <div className="mt-4 pt-3.5 border-t border-[#EFECE5] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#52524C]">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C84B28]" />
+                  <span>{activePreview.category}</span>
+                </span>
+                <span>{activePreview.year} · Static &amp; Edge Ready</span>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* 2. BOTTOM FULL-WIDTH STATUS STRIP (00:00 – 00:03) */}
-      <div className="border-t border-black/15 bg-[#F4F3EE] px-6 md:px-12 py-3.5 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.15em] text-[#141413]/80 z-30 w-full">
-        <span className="inline-flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-          <span>AVAILABLE FOR WORK</span>
-        </span>
-        <span className="hidden sm:inline font-medium text-zinc-600">
-          WORKING FOR CLIENTS WORLDWIDE
-        </span>
-        <span className="font-medium text-zinc-800">BASED IN KARACHI, PK</span>
+        {/* Bottom Summary Metrics Bar */}
+        <div className="mt-12 sm:mt-14 pt-7 border-t border-[#E2DFD6] grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div>
+            <div className="text-xl sm:text-2xl font-bold tracking-tight text-[#111110]">
+              7 Live Sites
+            </div>
+            <div className="text-xs sm:text-sm text-[#52524C] mt-0.5">
+              Production Vercel &amp; edge builds
+            </div>
+          </div>
+          <div>
+            <div className="text-xl sm:text-2xl font-bold tracking-tight text-[#111110]">
+              Next.js &amp; TS
+            </div>
+            <div className="text-xs sm:text-sm text-[#52524C] mt-0.5">
+              Strict types, fast static exports
+            </div>
+          </div>
+          <div>
+            <div className="text-xl sm:text-2xl font-bold tracking-tight text-[#111110]">
+              FAST-NUCES
+            </div>
+            <div className="text-xs sm:text-sm text-[#52524C] mt-0.5">
+              B.S. FinTech · Karachi, PK
+            </div>
+          </div>
+          <div>
+            <div className="text-xl sm:text-2xl font-bold tracking-tight text-[#111110]">
+              &lt; 24 Hours
+            </div>
+            <div className="text-xs sm:text-sm text-[#52524C] mt-0.5">
+              Direct WhatsApp &amp; email reply
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

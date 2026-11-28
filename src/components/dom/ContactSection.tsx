@@ -1,380 +1,317 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import {
-  Copy,
-  Check,
-  ArrowUpRight,
-  Mail,
-  X,
-  Send,
-  Github,
-  Linkedin,
-  Sparkles,
-} from 'lucide-react';
-import { usePortfolioStore } from '@/store/usePortfolioStore';
+import React, { useState } from 'react';
+import { ArrowUpRight, Check, Copy, Mail, MessageSquare, Send } from 'lucide-react';
+import { SITE_CONFIG } from '@/lib/constants';
 
-const INQUIRY_SERVICES = [
-  'Web & E-Commerce',
-  'FinTech & Web Apps',
-  '3D & Spatial Web',
-  'B2B & Digital Suites',
+const SCOPE_OPTIONS = [
+  'Website / Flagship',
+  'E-Commerce Store',
+  'SaaS / Web App',
+  'Consultation',
 ];
 
-const BUDGET_RANGES = [
+const BUDGET_OPTIONS = [
+  'Under $1,000',
   '$1,000 — $2,500',
-  '$2,500 — $5,000',
-  '$5,000 — $10,000+',
-  'Consultation / Scope Undecided',
+  '$2,500 — $5,000+',
+  'Scope Undecided',
 ];
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
-  const emailAddress = 'walione2002@gmail.com';
+  const [scope, setScope] = useState(SCOPE_OPTIONS[0]);
+  const [budget, setBudget] = useState(BUDGET_OPTIONS[1]);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [statusNotice, setStatusNotice] = useState<string | null>(null);
 
-  const isProjectModalOpen = usePortfolioStore((s) => s.isProjectModalOpen);
-  const setProjectModalOpen = usePortfolioStore((s) => s.setProjectModalOpen);
-  const selectedDoorForInquiry = usePortfolioStore((s) => s.selectedDoorForInquiry);
-
-  // Form State
-  const [selectedService, setSelectedService] = useState(selectedDoorForInquiry || 'Web & E-Commerce');
-  const [clientName, setClientName] = useState('');
-  const [clientEmail, setClientEmail] = useState('');
-  const [selectedBudget, setSelectedBudget] = useState(BUDGET_RANGES[0]);
-  const [projectMessage, setProjectMessage] = useState('');
-  const [isSent, setIsSent] = useState(false);
-
-  // Sync selectedDoorForInquiry from store when modal opens
-  useEffect(() => {
-    if (selectedDoorForInquiry) {
-      setSelectedService(selectedDoorForInquiry);
-    }
-  }, [selectedDoorForInquiry]);
-
-  // Lock body scroll and listen for Escape key when modal is open
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isProjectModalOpen) {
-        setProjectModalOpen(false);
-      }
-    };
-
-    if (isProjectModalOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    } else {
-      document.body.style.overflow = '';
-    }
-
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isProjectModalOpen, setProjectModalOpen]);
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(emailAddress);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  };
-
-  const handleSeeWork = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (typeof window !== 'undefined' && window.__scrollToDoorsLineup) {
-      window.__scrollToDoorsLineup();
-      return;
-    }
-    const lineup = document.getElementById('doors-lineup') || document.getElementById('doors-section');
-    if (lineup) {
-      lineup.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.location.href = '/#doors-section';
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
     }
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`Project Inquiry: ${selectedService} (${clientName || 'New Client'})`);
-    const body = encodeURIComponent(
-      `Hi Wali,\n\nName: ${clientName}\nEmail: ${clientEmail}\nService: ${selectedService}\nBudget Range: ${selectedBudget}\n\nProject Overview:\n${projectMessage}\n\nLooking forward to hearing from you!`
-    );
+  const buildMessageBody = () =>
+    `Hi Wali,\n\nName: ${name || 'Prospective Client'}\nEmail: ${email || 'Not provided'}\nProject Type: ${scope}\nEstimated Budget: ${budget}\n\nProject Brief:\n${message || 'Would like to discuss a project.'}`;
 
-    // Open user's default email client with pre-populated payload
-    window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
-    setIsSent(true);
-    setTimeout(() => {
-      setIsSent(false);
-      setProjectModalOpen(false);
-    }, 2000);
+  const handleEmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Project Inquiry: ${scope} — ${name || 'New Client'}`);
+    const body = encodeURIComponent(buildMessageBody());
+    window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
+    setStatusNotice('Opening your email app with your pre-filled brief.');
+    setTimeout(() => setStatusNotice(null), 4000);
+  };
+
+  const handleWhatsAppSend = () => {
+    const text = encodeURIComponent(buildMessageBody());
+    window.open(`https://wa.me/923141151656?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
     <section
       id="contact"
-      aria-label="Contact and Project Inquiries"
-      className="bg-[#0B0D0C] text-[#F4F3EE] border-t border-white/10 pt-24 pb-20 px-6 md:px-12 relative overflow-hidden"
+      aria-labelledby="contact-heading"
+      className="bg-[#111110] text-[#F7F6F2] pt-16 sm:pt-24 pb-16"
     >
-      <div className="max-w-[1360px] mx-auto">
-        {/* 1. Top Availability Eyebrow (00:10) */}
-        <div className="flex items-center gap-3 select-none">
-          <div className="w-3 h-3 rounded-[2px] bg-[#34D399] shadow-[0_0_12px_#34D399] animate-pulse" />
-          <span className="text-xs font-mono uppercase tracking-[0.18em] text-zinc-300 font-semibold">
-            AVAILABLE FOR NEW WORK
-          </span>
-        </div>
-
-        {/* 2. Oversized Two-Line Display Headline (00:09 – 00:11) */}
-        <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-[-0.03em] leading-[1.05] text-[#F4F3EE] mt-6">
-          <span className="block">Got a project?</span>
-          <span className="block text-zinc-300">Let&apos;s build it together.</span>
-        </h2>
-
-        {/* 3. Editorial Subtext */}
-        <p className="max-w-xl text-zinc-400 text-base sm:text-lg leading-relaxed mt-6 font-light">
-          I&apos;m taking on new freelance work: websites, FinTech web apps, 3D WebGL interfaces and visual systems. Tell me what you&apos;re building and I&apos;ll get back to you within a day.
-        </p>
-
-        {/* 4. CTA Row (00:10) */}
-        <div className="mt-10 flex flex-wrap items-center gap-7">
-          {/* Primary White Pill Button */}
-          <button
-            onClick={() => setProjectModalOpen(true, 'Web & E-Commerce')}
-            className="bg-[#F4F3EE] text-[#0B0D0C] pl-7 pr-2.5 py-2.5 rounded-full font-semibold flex items-center gap-4 shadow-xl hover:scale-105 active:scale-95 transition-transform cursor-pointer group"
-          >
-            <span className="text-base">Start a project</span>
-            <span className="w-10 h-10 rounded-full bg-[#0B0D0C] text-[#F4F3EE] flex items-center justify-center group-hover:rotate-45 transition-transform">
-              <ArrowUpRight className="w-5 h-5" />
-            </span>
-          </button>
-
-          {/* Secondary Link */}
-          <a
-            href="#doors-lineup"
-            onClick={handleSeeWork}
-            className="text-[#F4F3EE] font-medium text-base underline underline-offset-8 decoration-white/40 hover:decoration-white transition-colors cursor-pointer"
-          >
-            See my work
-          </a>
-        </div>
-
-        {/* 5. Direct Email & Channels Grid */}
-        <div className="mt-20 pt-12 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 block mb-2">
-              Direct Contact
-            </span>
-            <div className="flex items-center gap-3">
-              <a
-                href={`mailto:${emailAddress}`}
-                className="text-lg font-mono text-zinc-200 hover:text-white transition-colors"
-              >
-                {emailAddress}
-              </a>
-              <button
-                onClick={handleCopyEmail}
-                className="p-1.5 rounded-md hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
-                title="Copy email to clipboard"
-              >
-                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-              </button>
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Column: Direct Channels & Positioning */}
+          <div className="lg:col-span-5">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#1C1C1A] border border-[#2D2D2A] text-xs font-mono text-[#D2CFC4] mb-6">
+              <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+              <span>Open for freelance &amp; contract work</span>
             </div>
-            {copied && (
-              <span className="text-[11px] font-mono text-emerald-400 mt-1 block">
-                Copied to clipboard!
+
+            <h2
+              id="contact-heading"
+              className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#F7F6F2]"
+            >
+              Have a project in mind?{' '}
+              <span className="font-serif italic font-normal text-[#E96C49]">
+                Let&apos;s build it properly.
               </span>
-            )}
-          </div>
+            </h2>
 
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 block mb-2">
-              Location &amp; Hours
-            </span>
-            <p className="text-sm font-mono text-zinc-300">
-              Karachi, Pakistan (PKT / UTC+5)
+            <p className="mt-4 text-sm sm:text-base text-[#B8B5AC] leading-relaxed max-w-md">
+              Tell me what you&apos;re launching — whether it&apos;s a brand website, an online
+              storefront, or a custom Next.js application. I respond directly within 24 hours.
             </p>
-            <p className="text-xs font-mono text-zinc-500 mt-1">
-              Remote availability worldwide · Sub-24h response
-            </p>
-          </div>
 
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 block mb-2">
-              Verified Profiles
-            </span>
-            <div className="flex items-center gap-4 text-sm font-mono">
+            {/* Direct Channels */}
+            <div className="mt-8 space-y-3.5">
+              {/* Email with Copy */}
+              <div className="p-4 rounded-xl bg-[#191917] border border-[#2B2B28] flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#9E9B92]">
+                    Direct Email
+                  </div>
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="text-sm sm:text-base font-mono text-[#F7F6F2] hover:text-[#E96C49] transition-colors truncate block mt-0.5"
+                  >
+                    {SITE_CONFIG.email}
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#242421] hover:bg-[#30302C] text-xs font-mono text-[#F7F6F2] shrink-0 transition-colors min-h-[38px]"
+                  aria-label="Copy email address"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#22C55E]" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* WhatsApp Direct */}
               <a
-                href="https://github.com/walione2002-maker"
+                href={SITE_CONFIG.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white border-b border-white/20 hover:border-white pb-0.5 transition-colors"
+                className="p-4 rounded-xl bg-[#191917] border border-[#2B2B28] hover:border-[#22C55E]/60 flex items-center justify-between gap-3 transition-colors group"
+              >
+                <div>
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#22C55E]">
+                    WhatsApp · Fastest Reply
+                  </div>
+                  <div className="text-sm sm:text-base font-mono text-[#F7F6F2] mt-0.5">
+                    {SITE_CONFIG.phone}
+                  </div>
+                </div>
+                <span className="w-9 h-9 rounded-full bg-[#242421] group-hover:bg-[#22C55E] text-[#F7F6F2] group-hover:text-[#111110] flex items-center justify-center transition-colors shrink-0">
+                  <MessageSquare className="w-4 h-4" />
+                </span>
+              </a>
+            </div>
+
+            {/* Social Links */}
+            <div className="mt-7 flex flex-wrap items-center gap-5 text-sm font-mono">
+              <a
+                href={SITE_CONFIG.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[#D2CFC4] hover:text-white border-b border-[#3A3A35] hover:border-white pb-1 transition-colors"
               >
                 <span>GitHub</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <a
-                href="https://www.linkedin.com/in/wali-muhammad-2002/"
+                href={SITE_CONFIG.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white border-b border-white/20 hover:border-white pb-0.5 transition-colors"
+                className="inline-flex items-center gap-1.5 text-[#D2CFC4] hover:text-white border-b border-[#3A3A35] hover:border-white pb-1 transition-colors"
               >
                 <span>LinkedIn</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
+              <span className="text-xs text-[#8C8980]">Karachi · PKT (UTC+5)</span>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* 6. INTERACTIVE PROJECT INQUIRY MODAL / SLIDE-OVER DRAWER */}
-      {isProjectModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-inquiry-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
-        >
-          {/* Backdrop Blur Overlay */}
-          <div
-            onClick={() => setProjectModalOpen(false)}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity"
-          />
-
-          {/* Modal Card */}
-          <div className="relative bg-[#111312] border border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-[0_30px_90px_rgba(0,0,0,0.9)] z-10 max-h-[92vh] overflow-y-auto">
-            {/* Header */}
-            <div className="flex items-start justify-between mb-6 pb-4 border-b border-white/10">
-              <div>
-                <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold flex items-center gap-1.5 mb-1">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Project Consultation</span>
-                </span>
-                <h3 id="modal-inquiry-title" className="text-2xl sm:text-3xl font-bold text-[#F4F3EE]">
-                  Start a Project
+          {/* Right Column: Inline Inquiry Form */}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleEmailSubmit}
+              className="bg-[#191917] border border-[#2B2B28] rounded-2xl p-6 sm:p-8 space-y-5"
+            >
+              <div className="flex items-center justify-between pb-4 border-b border-[#2B2B28]">
+                <h3 className="text-lg sm:text-xl font-bold text-[#F7F6F2]">
+                  Project Brief
                 </h3>
+                <span className="text-xs font-mono text-[#9E9B92]">Direct Inquiry</span>
               </div>
-              <button
-                onClick={() => setProjectModalOpen(false)}
-                className="p-2 rounded-full hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
-                aria-label="Close dialog"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
 
-            {/* Form */}
-            <form onSubmit={handleFormSubmit} className="space-y-5">
-              {/* Service Chamber Selection */}
+              {/* Project Scope */}
               <div>
-                <label className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-2 font-medium">
-                  Select Production Chamber:
-                </label>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#B8B5AC] block mb-2.5">
+                  Project Type
+                </span>
                 <div className="grid grid-cols-2 gap-2">
-                  {INQUIRY_SERVICES.map((srv) => (
-                    <button
-                      type="button"
-                      key={srv}
-                      onClick={() => setSelectedService(srv)}
-                      className={`px-3 py-2 rounded-xl text-xs font-mono tracking-wider transition-all border text-left truncate ${
-                        selectedService === srv
-                          ? 'bg-white text-zinc-950 font-bold border-white'
-                          : 'bg-white/[0.04] text-zinc-300 border-white/10 hover:border-white/20'
-                      }`}
-                    >
-                      {srv}
-                    </button>
-                  ))}
+                  {SCOPE_OPTIONS.map((item) => {
+                    const active = scope === item;
+                    return (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => setScope(item)}
+                        className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-left border transition-colors min-h-[42px] ${
+                          active
+                            ? 'bg-[#F7F6F2] text-[#111110] border-[#F7F6F2]'
+                            : 'bg-[#111110] text-[#D2CFC4] border-[#2D2D2A] hover:border-[#52524C]'
+                        }`}
+                      >
+                        {item}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Name & Email Inputs */}
+              {/* Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="client-name" className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-1.5">
-                    Your Name:
+                  <label
+                    htmlFor="inquiry-name"
+                    className="text-xs font-mono uppercase tracking-wider text-[#B8B5AC] block mb-1.5"
+                  >
+                    Your Name
                   </label>
                   <input
-                    id="client-name"
+                    id="inquiry-name"
                     type="text"
                     required
-                    value={clientName}
-                    onChange={(e) => setClientName(e.target.value)}
-                    placeholder="e.g. Alex Morgan"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[#F4F3EE] placeholder:text-zinc-600 focus:outline-none focus:border-emerald-400 text-sm font-sans"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="e.g. Sarah Khan"
+                    className="w-full px-4 py-3 rounded-xl bg-[#111110] border border-[#2D2D2A] text-[#F7F6F2] placeholder:text-[#73726B] text-sm focus:border-[#E96C49] focus:outline-none"
                   />
                 </div>
+
                 <div>
-                  <label htmlFor="client-email" className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-1.5">
-                    Your Email:
+                  <label
+                    htmlFor="inquiry-email"
+                    className="text-xs font-mono uppercase tracking-wider text-[#B8B5AC] block mb-1.5"
+                  >
+                    Your Email
                   </label>
                   <input
-                    id="client-email"
+                    id="inquiry-email"
                     type="email"
                     required
-                    value={clientEmail}
-                    onChange={(e) => setClientEmail(e.target.value)}
-                    placeholder="alex@brand.com"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[#F4F3EE] placeholder:text-zinc-600 focus:outline-none focus:border-emerald-400 text-sm font-sans"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    className="w-full px-4 py-3 rounded-xl bg-[#111110] border border-[#2D2D2A] text-[#F7F6F2] placeholder:text-[#73726B] text-sm focus:border-[#E96C49] focus:outline-none"
                   />
                 </div>
               </div>
 
-              {/* Budget / Scope Range */}
+              {/* Budget */}
               <div>
-                <label className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-1.5">
-                  Estimated Budget / Scope:
+                <label
+                  htmlFor="inquiry-budget"
+                  className="text-xs font-mono uppercase tracking-wider text-[#B8B5AC] block mb-1.5"
+                >
+                  Estimated Budget
                 </label>
                 <select
-                  value={selectedBudget}
-                  onChange={(e) => setSelectedBudget(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#181A19] border border-white/10 text-[#F4F3EE] focus:outline-none focus:border-emerald-400 text-sm font-sans cursor-pointer"
+                  id="inquiry-budget"
+                  value={budget}
+                  onChange={(e) => setBudget(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl bg-[#111110] border border-[#2D2D2A] text-[#F7F6F2] text-sm focus:border-[#E96C49] focus:outline-none"
                 >
-                  {BUDGET_RANGES.map((b) => (
-                    <option key={b} value={b} className="bg-[#111312] text-white">
+                  {BUDGET_OPTIONS.map((b) => (
+                    <option key={b} value={b}>
                       {b}
                     </option>
                   ))}
                 </select>
               </div>
 
-              {/* Project Message */}
+              {/* Details */}
               <div>
-                <label htmlFor="project-message" className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-1.5">
-                  Project Brief or Goal:
+                <label
+                  htmlFor="inquiry-message"
+                  className="text-xs font-mono uppercase tracking-wider text-[#B8B5AC] block mb-1.5"
+                >
+                  What are you building?
                 </label>
                 <textarea
-                  id="project-message"
+                  id="inquiry-message"
                   required
                   rows={4}
-                  value={projectMessage}
-                  onChange={(e) => setProjectMessage(e.target.value)}
-                  placeholder="Tell me about what you are looking to build, key timeline requirements, or links to references..."
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[#F4F3EE] placeholder:text-zinc-600 focus:outline-none focus:border-emerald-400 text-sm font-sans resize-none"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Share your goals, timeline, or links to reference sites..."
+                  className="w-full px-4 py-3 rounded-xl bg-[#111110] border border-[#2D2D2A] text-[#F7F6F2] placeholder:text-[#73726B] text-sm focus:border-[#E96C49] focus:outline-none resize-none"
                 />
               </div>
 
-              {/* Submit Buttons */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+              {statusNotice && (
+                <p className="text-xs font-mono text-[#22C55E]" role="status">
+                  {statusNotice}
+                </p>
+              )}
+
+              {/* Dual Actions */}
+              <div className="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="submit"
-                  className="w-full sm:flex-1 py-3 px-6 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm tracking-wider uppercase transition-all flex items-center justify-center gap-2 shadow-lg"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-full bg-[#C84B28] hover:bg-[#AE3D1D] text-white text-sm font-semibold transition-colors"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>{isSent ? 'Opening Mail Client...' : 'Send Inquiry Message'}</span>
+                  <Mail className="w-4 h-4" />
+                  <span>Send via Email</span>
                 </button>
 
                 <button
                   type="button"
-                  onClick={handleCopyEmail}
-                  className="w-full sm:w-auto py-3 px-4 rounded-full border border-white/15 hover:border-white/30 text-zinc-300 text-xs font-mono uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
+                  onClick={handleWhatsAppSend}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-full bg-[#F7F6F2] hover:bg-white text-[#111110] text-sm font-semibold transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5" />
-                  <span>Copy Address</span>
+                  <Send className="w-4 h-4" />
+                  <span>Send on WhatsApp</span>
                 </button>
               </div>
             </form>
           </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }

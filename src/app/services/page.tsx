@@ -1,25 +1,44 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { SITE_URL, getServicesJsonLd, getBreadcrumbJsonLd } from '@/lib/seo';
-import { ArrowLeft, ArrowRight, CheckCircle2, Globe, ShoppingBag, Layers, Box, Sparkles, ArrowUpRight } from 'lucide-react';
+import { Navbar } from '@/components/dom/Navbar';
+import { ProcessSection } from '@/components/dom/ProcessSection';
+import { ContactSection } from '@/components/dom/ContactSection';
 import { SiteFooter } from '@/components/dom/SiteFooter';
-import { DOORS_DATA } from '@/data/projects';
 
 export const metadata: Metadata = {
-  title: 'Web Engineering & Digital Product Services | Wali Muhammad',
+  title: 'Services & Engineering Process',
   description:
-    'Commercial web engineering services by Wali Muhammad: High-performance Next.js websites, FinTech web apps, commercial e-commerce storefronts, and interactive 3D WebGL experiences.',
-  alternates: {
-    canonical: `${SITE_URL}/services`,
-  },
+    'Commercial websites, D2C e-commerce storefronts, and custom Next.js/TypeScript web applications built by Wali Muhammad.',
+  alternates: { canonical: `${SITE_URL}/services` },
   openGraph: {
-    title: 'Web Engineering & Digital Product Services | Wali Muhammad',
+    title: 'Services & Engineering Process | Wali Muhammad',
     description:
-      'Commercial web engineering services by Wali Muhammad: High-performance Next.js websites, FinTech web apps, commercial e-commerce storefronts, and interactive 3D WebGL experiences.',
+      'Commercial websites, D2C e-commerce storefronts, and custom Next.js/TypeScript web applications built by Wali Muhammad.',
     url: `${SITE_URL}/services`,
   },
 };
+
+const FAQS = [
+  {
+    q: 'How long does a typical commercial website or storefront take?',
+    a: 'Most marketing websites and focused D2C storefronts launch in 1 to 3 weeks depending on page count, product media readiness, and custom checkout integrations.',
+  },
+  {
+    q: 'Can you build sites that host for free or low cost on Cloudflare / Vercel?',
+    a: 'Yes. Static-exported Next.js applications like ZELVYN run directly on Cloudflare Pages or Vercel edge networks with sub-second load speed and minimal hosting overhead.',
+  },
+  {
+    q: 'Do I receive the complete GitHub repository and deployment setup?',
+    a: 'Always. You receive clean, typed TypeScript/Next.js source code, repository access, and production deployment configuration on your preferred hosting account.',
+  },
+  {
+    q: 'How do we communicate across timezones?',
+    a: 'I operate from Karachi (PKT / UTC+5) with flexible daily overlap for UAE, UK/EU, and North American clients via WhatsApp, email, and live preview links.',
+  },
+];
 
 export default function ServicesPage() {
   const breadcrumbLd = getBreadcrumbJsonLd([
@@ -27,6 +46,15 @@ export default function ServicesPage() {
     { name: 'Services', url: '/services' },
   ]);
   const servicesLd = getServicesJsonLd();
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
 
   return (
     <>
@@ -38,125 +66,79 @@ export default function ServicesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
 
-      <div className="min-h-screen bg-[#0B0D0C] text-[#F4F3EE] selection:bg-emerald-500 selection:text-black">
-        {/* Navigation Header */}
-        <header className="border-b border-white/10 bg-[#0B0D0C]/90 backdrop-blur-md sticky top-0 z-40 safe-top">
-          <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-            <Link
-              href="/#doors-section"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-white transition-colors"
+      <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#111110]">
+        <Navbar />
+        <main id="main-content" className="flex-1">
+          <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-10">
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-5 text-xs font-mono text-[#73726B] flex items-center gap-2"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to the doors</span>
-            </Link>
+              <Link href="/" className="hover:text-[#111110] transition-colors">
+                Home
+              </Link>
+              <span>/</span>
+              <span className="text-[#C84B28] font-medium">Services</span>
+            </nav>
 
-            <Link
-              href="/"
-              className="text-xs sm:text-sm font-bold text-[#F4F3EE] tracking-tight hover:text-emerald-400 transition-colors"
-            >
-              WALI MUHAMMAD · SERVICES
-            </Link>
-          </div>
-        </header>
-
-        <main className="max-w-6xl mx-auto px-6 md:px-12 py-12 sm:py-20">
-          {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="mb-6 text-xs font-mono text-zinc-500 flex items-center gap-2">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-emerald-400">Services &amp; Architecture</span>
-          </nav>
-
-          {/* Heading */}
-          <div className="mb-14 sm:mb-20 border-b border-white/10 pb-10 text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] uppercase text-zinc-400 mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>02 / Capabilities &amp; Engineering Disciplines</span>
-            </div>
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#F4F3EE] mb-4">
-              4 Production Chambers
+            <h1 className="text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.06] text-[#111110]">
+              Web Engineering{' '}
+              <span className="font-serif italic font-normal text-[#C84B28]">
+                Services.
+              </span>
             </h1>
-            <p className="text-base sm:text-xl text-zinc-400 font-light max-w-3xl leading-relaxed">
-              Every production chamber is calibrated for maximum performance, strict type safety, sub-second edge distribution, and proven client outcomes.
+            <p className="mt-4 text-base sm:text-lg text-[#52524C] max-w-2xl leading-relaxed">
+              Focused, end-to-end execution for businesses, e-commerce brands, and startups needing
+              fast, modern websites without agency bloat.
             </p>
           </div>
 
-          {/* 4 Architectural Door Service Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 mb-20">
-            {DOORS_DATA.map((door, idx) => (
-              <div
-                key={door.id}
-                className="bg-white/[0.03] border border-white/10 rounded-3xl p-8 sm:p-10 flex flex-col justify-between hover:border-white/25 transition-all shadow-[0_20px_50px_rgba(0,0,0,0.5)] group"
-              >
+          <ProcessSection />
+
+          {/* Practical FAQ */}
+          <section className="py-16 sm:py-20 bg-[#F7F6F2]">
+            <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+              <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span
-                      className="text-xs font-mono uppercase tracking-widest px-3 py-1 rounded-full border"
-                      style={{
-                        backgroundColor: `${door.colors.primary}20`,
-                        borderColor: door.colors.trim,
-                        color: door.colors.accentHex,
-                      }}
-                    >
-                      CHAMBER 0{idx + 1} · {door.nameplate}
-                    </span>
-                    <span className="w-3 h-3 rounded-full" style={{ backgroundColor: door.colors.accentHex }} />
+                  <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#C84B28] font-semibold mb-2">
+                    Common Questions
                   </div>
-
-                  <h2 className="text-2xl sm:text-3xl font-bold text-[#F4F3EE] tracking-tight mb-3">
-                    {door.title}
+                  <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#111110]">
+                    Before we start
                   </h2>
-
-                  <p className="text-zinc-400 text-sm sm:text-base font-light leading-relaxed mb-6">
-                    {door.roomDescription}
-                  </p>
-
-                  {/* Checklist */}
-                  <div className="space-y-3 mb-8">
-                    {door.checklist.map((item, cIdx) => (
-                      <div key={cIdx} className="flex items-start gap-3">
-                        <CheckCircle2
-                          className="w-4 h-4 shrink-0 mt-0.5"
-                          style={{ color: door.colors.accentHex }}
-                        />
-                        <span className="text-xs sm:text-sm text-zinc-300 font-light leading-snug">
-                          {item}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
                 </div>
-
                 <Link
-                  href={`/#doors-section`}
-                  className="inline-flex items-center justify-between w-full pt-4 border-t border-white/10 text-xs font-mono uppercase tracking-wider text-zinc-300 group-hover:text-white transition-colors"
+                  href="/work"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#111110] hover:text-[#C84B28] transition-colors"
                 >
-                  <span>Step inside {door.nameplate}</span>
-                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  <span>Inspect live client examples</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-            ))}
-          </div>
 
-          {/* Direct Consultation Banner */}
-          <div className="p-8 sm:p-14 bg-white/[0.03] border border-white/10 rounded-3xl text-center">
-            <h3 className="text-2xl sm:text-4xl font-bold text-[#F4F3EE] tracking-tight mb-4">
-              Have a Project in Mind?
-            </h3>
-            <p className="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-8 font-light leading-relaxed">
-              Tell me about what you are building. I will evaluate the requirements and respond with a scoped proposal within 24 hours.
-            </p>
-            <Link
-              href="/#contact"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-[#F4F3EE] text-[#0B0D0C] rounded-full font-semibold text-sm hover:scale-105 active:scale-95 transition-transform shadow-xl"
-            >
-              <span>Start a Project Consultation</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {FAQS.map((item) => (
+                  <div
+                    key={item.q}
+                    className="p-6 rounded-2xl bg-white border border-[#E2DFD6]"
+                  >
+                    <h3 className="text-base sm:text-lg font-bold text-[#111110] mb-2">
+                      {item.q}
+                    </h3>
+                    <p className="text-sm text-[#52524C] leading-relaxed">{item.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <ContactSection />
         </main>
-
         <SiteFooter />
       </div>
     </>

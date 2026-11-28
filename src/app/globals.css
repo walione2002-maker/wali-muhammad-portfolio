@@ -3,179 +3,126 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #0B0D0C;
-  --bg-light: #F4F3EE;
-  --text-dark: #141413;
-  --text-light: #F4F3EE;
-  --accent-emerald: #10B981;
-  --accent-amber: #F59E0B;
-  --accent-blue: #3B82F6;
+  --bg-paper: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-stone: #efece5;
+  --bg-ink: #111110;
+  --text-ink: #111110;
+  --text-secondary: #52524c;
+  --text-muted: #73726b;
+  --border-hairline: #e2dfd6;
+  --accent-signal: #c84b28;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-  background-color: #F4F3EE;
-  color: #141413;
-  width: 100%;
-  overflow-x: hidden;
+  scroll-padding-top: 5.5rem;
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   padding: 0;
-  width: 100%;
   min-width: 320px;
-  background-color: #F4F3EE;
-  color: #141413;
-  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  overflow-x: hidden;
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: clip;
 }
 
-/* 3D Hardware-Accelerated Perspective & Transform Utilities */
-.perspective-1200 {
-  perspective: 1200px;
-}
-
-.perspective-1600 {
-  perspective: 1600px;
-}
-
-.perspective-2000 {
-  perspective: 2000px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.transform-style-3d {
-  transform-style: preserve-3d;
-}
-
-.backface-hidden {
-  backface-visibility: hidden;
-}
-
-/* Mechanical Split-Flap Spring Swing Keyframes */
-@keyframes flapSwing {
-  0% {
-    transform: rotateX(-85deg);
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
-  70% {
-    transform: rotateX(14deg);
-  }
-  85% {
-    transform: rotateX(5deg);
-  }
-  100% {
-    transform: rotateX(8deg);
-    opacity: 1;
-  }
-}
-
-.animate-flap-swing {
-  animation: flapSwing 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Defensive Box-Sizing & Flow Restraints to Eliminate Accidental Overflow */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-  min-width: 0;
 }
 
-/* Flexible Media Boundaries */
 img,
 svg,
-video,
-canvas {
+video {
   max-width: 100%;
-  height: auto;
 }
 
-/* Canvas Gesture Policy: Never Trap Vertical Page Scrolling */
-canvas {
-  touch-action: pan-y;
-  user-select: none;
-}
-
-/* Skip link styling for accessibility */
+/* Skip Link */
 .skip-link {
   position: absolute;
-  top: -100px;
+  top: -120px;
   left: 1rem;
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  background-color: #F4F3EE;
-  color: #141413;
-  font-weight: 700;
+  background-color: #111110;
+  color: #f7f6f2;
+  font-weight: 600;
   font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: top 0.2s ease-in-out;
   border-radius: 9999px;
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  transition: top 0.15s ease;
 }
+
 .skip-link:focus {
   top: 1rem;
 }
 
-/* iOS & Android Safe Area Utilities */
+/* Safe area helpers for mobile notches and home indicators */
 .safe-bottom {
   padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
 }
 
 .safe-top {
-  padding-top: max(1.25rem, env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
-.margin-safe-bottom {
-  margin-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
-}
-
-/* Custom Minimalist Studio Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #F4F3EE;
-}
-::-webkit-scrollbar-thumb {
-  background: #C8C7C0;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #888780;
-}
-
-/* Editorial Selection */
+/* Subtle selection */
 ::selection {
-  background: #141413;
-  color: #F4F3EE;
+  background-color: #c84b28;
+  color: #ffffff;
 }
 
-/* Strict Keyboard Focus Outlines */
+/* Crisp accessible keyboard focus */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid #141413;
-  outline-offset: 3px;
+  outline: 2px solid #c84b28;
+  outline-offset: 2px;
 }
 
-/* Accessibility: Reduced Motion */
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f7f6f2;
+}
+::-webkit-scrollbar-thumb {
+  background: #d2cfc4;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9f9c91;
+}
+
+/* Pure CSS subtle entrance */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;

@@ -1,468 +1,317 @@
 import {
   type ProjectData,
-  type DoorConfig,
+  type ServicePillar,
   type TimelineMilestone,
-  type FlipRoleItem,
-  type LabExperimentMeta,
+  type ProcessStep,
 } from '@/types';
-
-const ORBITAL_RADIUS = 4.5;
-const toAngle = (i: number) => i * ((2 * Math.PI) / 6);
 
 export const PROJECTS: ProjectData[] = [
   {
-    id: 'corpassion-events',
+    id: 'zelvyn-flagship',
     index: 0,
-    title: 'Corpassion Events',
-    tagline: 'High-End Corporate Event Architecture & Client Inquiry Experience',
-    impactMetric: 'Sub-second edge loading & unified direct inquiry funnel',
+    title: 'ZELVYN Footwear Flagship',
+    tagline: 'Static-Exported Streetwear Footwear Storefront & Order Tracking System',
+    impactMetric: '24 silhouettes · 4 local payment flows · Order No. tracking',
     description:
-      'A luxury corporate showcase and inquiry platform engineered for a premier brand experience and corporate event architecture studio.',
+      'An editorial unisex streetwear footwear store built to run with zero backend overhead on edge hosting — featuring multi-angle product inspection, live gender/category filtering, and complete local order lookup.',
     context:
-      'Corpassion required a digital flagship that conveyed high visual prestige for corporate clients (multinationals, luxury brands) without the performance penalties typical of media-heavy agency portfolios.',
+      'ZELVYN required a fast, vibrant e-commerce flagship covering Boys, Girls, and Unisex drops with instant filtering, Exchange-Only policy clarity, and Pakistani checkout methods without paying for managed store servers.',
     challenge:
-      'High-resolution event imagery and dynamic galleries frequently degrade mobile PageSpeed and cause layout shift, resulting in lost client inquiry conversions.',
+      'Delivering rich multi-angle footwear galleries, size/colorway selection, promo code math, 4 checkout flows (COD, Cards, Easypaisa/JazzCash, Bank Transfer), and live order status lookup purely in static HTML/JS.',
     solution:
-      'Architected a modular Next.js platform with responsive media caching, fluid visual storytelling, and a structured consultation inquiry funnel.',
+      'Engineered a Next.js App Router static architecture backed by typed React Context and localStorage persistence, instant multi-angle thumbnail switching, and a ZLV-26 order lookup timeline.',
     decision:
-      'Implemented CSS subgrid layouts and zero-overhead image delivery pipelines, achieving 98+ mobile Core Web Vitals while presenting high-density event photography.',
-    role: 'Lead Frontend Engineer & UI Architect',
-    year: '2025',
+      'Avoided external headless CMS network waterfalls in favor of pre-compiled typed catalog records and deterministic client-side state hydration so filtering and cart drawers react in a single frame.',
+    role: 'Lead Frontend & E-Commerce Engineer',
+    year: '2026',
     featured: true,
-    layoutVariant: 'showcase',
-    stack: ['Next.js 14', 'Tailwind CSS', 'TypeScript', 'Edge CDN', 'Vercel'],
-    category: 'Event Architecture',
+    filterGroup: 'ecommerce',
+    category: 'E-Commerce Flagship',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Static Export', 'Client State'],
+    liveUrl: 'https://zelvyn-flagship.vercel.app',
+    displayUrl: 'zelvyn-flagship.vercel.app',
+    image: '/projects/zelvyn-flagship.png',
+    githubUrl: 'https://github.com/walione2002-maker/zelvyn-flagship',
+  },
+  {
+    id: 'corpassion-events',
+    index: 1,
+    title: 'Corpassion Events',
+    tagline: 'International Corporate Tech Summit & Brand Experience Platform',
+    impactMetric: 'Multi-city AI summit schedules · .ics calendar export · Zod forms',
+    description:
+      'A multi-page corporate conference platform engineered for The Excellent Group FZC in Dubai, driving delegate registrations, booth bookings, and corporate sponsorships across international AI summits.',
+    context:
+      'Corpassion organizes flagship executive summits in Dubai and Amsterdam and needed an authoritative digital presence capable of handling multi-day agendas, pricing tiers, and international sponsor inquiries.',
+    challenge:
+      'Structuring multi-track conference schedules, speaker rosters, FAQs, and attendee registration flows while keeping initial page load crisp on mobile networks.',
+    solution:
+      'Built a modular Next.js 14 application featuring live summit countdowns, sticky agenda section tracking, client-side .ics calendar file generation, and validated delegate/exhibitor inquiry workflows.',
+    decision:
+      'Modeled all summit agendas, ticket tiers, and venue metadata in shared TypeScript event schemas so new international conferences launch without duplicating layout code.',
+    role: 'Lead Frontend & UI Architect',
+    year: '2026',
+    featured: true,
+    filterGroup: 'commercial',
+    category: 'Corporate Events Platform',
+    stack: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Radix UI', 'Zod'],
     liveUrl: 'https://corpassion-events.vercel.app',
     displayUrl: 'corpassion-events.vercel.app',
     image: '/projects/corpassion-events.png',
     githubUrl: 'https://github.com/walione2002-maker/corpassion-events',
-    accentColor: '#F59E0B',
-    orbitalAngle: toAngle(0),
-    orbitalRadius: ORBITAL_RADIUS,
   },
   {
-    id: '3d-resume-builder',
-    index: 1,
-    title: '3D Interactive Resume Builder',
-    tagline: 'Spatial 3D & WebGL Document Customization Application',
-    impactMetric: 'Real-time 3D spatial viewport customization & vector PDF export',
+    id: 'resume-australia',
+    index: 2,
+    title: 'Resume Australia',
+    tagline: 'Interactive SaaS Resume Builder, ATS Scorer & Vector PDF Engine',
+    impactMetric: 'Drag-and-drop A4 editor · Real-time ATS scoring · Vector PDFs',
     description:
-      'An interactive WebGL application enabling candidates to design, inspect, and export technical resumes in a real-time 3D spatial document environment.',
+      'A comprehensive career software suite featuring a split-pane A4 resume builder, drag-and-drop section sorting, multiple executive templates, AI bullet generation, cover letter builder, and job tracker.',
     context:
-      'Traditional online resume tools constrain users to flat 2D previews that feel rigid and uninspired. This project proves that spatial 3D interactions can make mundane document configuration tactile and engaging.',
+      'Job seekers frequently lose interviews due to bloated formatting or image-exported PDFs that Applicant Tracking Systems cannot parse cleanly.',
     challenge:
-      'Synchronizing live DOM typography edits with a 3D WebGL mesh material in real time without triggering continuous garbage collection or frame-rate drops.',
+      'Synchronizing complex nested work history, drag-and-drop reordering, and template switching in real time alongside crisp, machine-readable vector PDF generation.',
     solution:
-      'Engineered a dynamic Three.js canvas that projects canvas-rendered document textures onto responsive physical paper geometry, paired with client-side vector PDF generation.',
+      'Paired @dnd-kit sortable editor panels and Zustand state with live A4 preview layouts (Stockholm, Toronto, Executive), an ATS keyword analyzer, and @react-pdf/renderer vector output.',
     decision:
-      'Utilized decoupled offscreen texture rendering with dirty-flag checking, keeping frame rates pinned at 60 FPS while enabling full spatial document inspection.',
-    role: 'Creative Technologist & Developer',
-    year: '2025',
+      'Replaced slow, blurry raster screenshot PDF hacks with structured vector PDF generation and print-calibrated layouts so every exported CV remains selectable and ATS-parseable.',
+    role: 'Full-Stack Product Engineer',
+    year: '2026',
     featured: true,
-    layoutVariant: 'split-reversed',
-    stack: ['Three.js', 'WebGL', 'JavaScript', 'HTML5 Canvas', 'Vector PDF'],
-    category: 'Spatial 3D Application',
+    filterGroup: 'apps',
+    category: 'SaaS Career Application',
+    stack: ['Next.js', 'TypeScript', 'React PDF', '@dnd-kit', 'Zustand'],
     liveUrl: 'https://3d-resume-builder-self.vercel.app',
     displayUrl: '3d-resume-builder-self.vercel.app',
-    image: '/projects/3d-resume-builder.png',
+    image: '/projects/resume-australia.png',
     githubUrl: 'https://github.com/walione2002-maker/resume-australia',
-    accentColor: '#8B5CF6',
-    orbitalAngle: toAngle(1),
-    orbitalRadius: ORBITAL_RADIUS,
   },
   {
     id: 'amirs-kalonji-oil',
-    index: 2,
-    title: 'Amirs Kalonji Oil',
-    tagline: 'Direct-to-Consumer Wellness E-Commerce Storefront',
-    impactMetric: 'Streamlined single-screen checkout & direct WhatsApp purchasing',
+    index: 3,
+    title: "Amir's Kalonji Oil",
+    tagline: 'Direct-to-Consumer Organic Cold-Pressed Oils Storefront',
+    impactMetric: '30ml / 60ml / 120ml variant cart · Zero-bloat mobile loading',
     description:
-      'A focused e-commerce product storefront built for a natural herbal wellness brand, prioritizing trust, mobile speed, and friction-free purchasing.',
+      'A conversion-focused e-commerce storefront for Amir’s International showcasing 100% pure cold-pressed Kalonji, Almond, Coconut, and Mustard oils with multi-size bottle selection and instant cart checkout.',
     context:
-      'In emerging digital markets, lengthy multi-step checkout processes with forced account creation lead to high shopping cart abandonment.',
+      'Amir’s International needed a trustworthy, warm digital storefront communicating cold-pressed purity without additives while converting mobile visitors quickly.',
     challenge:
-      'Converting first-time visitors into paying customers on 3G/4G mobile networks with minimal clicks and immediate order verification.',
+      'Presenting multiple oil lines, bottle volume variants (30ml, 60ml, 120ml), and shopping cart totals smoothly on everyday 3G/4G smartphones.',
     solution:
-      'Developed a streamlined Next.js storefront featuring real-time quantity calculations, trust badges, and automated WhatsApp order routing.',
+      'Crafted a lean storefront with custom CSS design tokens, interactive bottle-size selectors, live slide-out cart management, and friction-free mobile ordering.',
     decision:
-      'Eliminated multi-page redirect funnels in favor of an instant modal checkout and direct WhatsApp API payload, maximizing mobile checkout completion.',
-    role: 'Full-Stack Web Developer',
-    year: '2025',
+      'Engineered zero-dependency vanilla cart logic and optimized media framing instead of heavyweight storefront scripts, ensuring immediate interaction readiness.',
+    role: 'E-Commerce & Frontend Developer',
+    year: '2026',
     featured: true,
-    layoutVariant: 'editorial',
-    stack: ['Next.js 14', 'Tailwind CSS', 'Mobile First', 'WhatsApp API', 'Vercel'],
+    filterGroup: 'ecommerce',
     category: 'D2C E-Commerce',
+    stack: ['HTML5', 'Modern CSS', 'JavaScript', 'E-Commerce Cart', 'Vercel'],
     liveUrl: 'https://amirs-kalonji-oil.vercel.app',
     displayUrl: 'amirs-kalonji-oil.vercel.app',
     image: '/projects/amirs-kalonji-oil.png',
     githubUrl: 'https://github.com/walione2002-maker/amirs-kalonji-oil-website',
-    accentColor: '#10B981',
-    orbitalAngle: toAngle(2),
-    orbitalRadius: ORBITAL_RADIUS,
   },
   {
-    id: 'nexus-bay',
-    index: 3,
-    title: 'Nexus Bay',
-    tagline: 'Digital Agency & Commercial Services Platform',
-    impactMetric: 'Sub-second edge routing & 95+ Core Web Vitals audit',
-    description:
-      'A corporate web platform designed for a modern digital studio to showcase technical capabilities, case studies, and corporate offerings.',
-    context:
-      'Creative agencies require digital presence that signals design maturity, technical precision, and absolute reliability to international prospective clients.',
-    challenge:
-      'Balancing sophisticated editorial typography with fast time-to-interactive on global edge distribution networks.',
-    solution:
-      'Built a clean Next.js architecture with semantic HTML5 typography, subtle micro-interactions, and pre-rendered static routes.',
-    decision:
-      'Enforced strict TypeScript interfaces across all component boundaries and edge-deployed assets to Vercel, ensuring consistent sub-second global response times.',
-    role: 'Frontend Architect',
-    year: '2025',
-    featured: true,
-    layoutVariant: 'compact',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Responsive UI', 'Vercel'],
-    category: 'Commercial Agency Platform',
-    liveUrl: 'https://nexus-bay.vercel.app',
-    displayUrl: 'nexus-bay.vercel.app',
-    image: '/projects/nexus-bay.png',
-    githubUrl: 'https://github.com/walione2002-maker/nexusbay-digital',
-    accentColor: '#06B6D4',
-    orbitalAngle: toAngle(3),
-    orbitalRadius: ORBITAL_RADIUS,
-  },
-  {
-    id: 'federal-sanitary-hub',
+    id: 'federal-sanitary',
     index: 4,
-    title: 'Federal Sanitary & Hardware Hub',
-    tagline: 'Commercial Product Catalog & B2B Quotation Engine',
-    impactMetric: 'Faceted category navigation & instant quotation inquiries',
+    title: 'Federal Sanitary Hub',
+    tagline: 'Multi-Page Sanitary Ware, Modern Tiles & C.P. Fittings Showroom',
+    impactMetric: '7-page digital showroom · Light / Dark / System theme engine',
     description:
-      'A digital product catalog and inquiry platform built for a commercial sanitary ware and hardware wholesale business.',
+      'A multi-page B2B/B2C digital showroom built for a Karachi Sanitary Market supplier organizing sanitary ware, tiles, C.P. fittings, partner brands, and showroom inquiries.',
+    context:
+      'Physical sanitary showrooms rely on manual catalogs and walk-in visits; Federal Sanitary needed an always-open digital catalog reflecting showroom quality.',
     challenge:
-      'Managing hundreds of physical SKUs via manual price lists caused order friction and lost wholesale customer inquiries.',
+      'Structuring 7 distinct routes (Home, About, Products, Services, Brands, Gallery, Contact) with consistent design polish and seamless theme switching.',
     solution:
-      'Created a searchable, categorized digital product hub with instant quote submission forms and structured technical specifications.',
-    role: 'Full-Stack Developer',
-    year: '2025',
+      'Implemented semantic multi-page layouts powered by CSS variable theming with persisted Light, Dark, and System OS color modes.',
+    decision:
+      'Adopted shared token-driven stylesheets across all 7 HTML pages so showroom photography stays crisp in both sunlit mobile viewing and dark mode.',
+    role: 'Web Developer & UI Designer',
+    year: '2026',
     featured: false,
-    stack: ['Next.js', 'Faceted Search', 'SEO Architecture', 'Vercel'],
-    category: 'B2B Product Catalog',
+    filterGroup: 'commercial',
+    category: 'B2B Showroom Catalog',
+    stack: ['Multi-Page Web', 'Design Tokens', 'Theme Switcher', 'Responsive UI'],
     liveUrl: 'https://federal-sanitary.vercel.app',
     displayUrl: 'federal-sanitary.vercel.app',
     image: '/projects/commercial-sanitary-hub.png',
     githubUrl: 'https://github.com/walione2002-maker/federal-sanitary',
-    accentColor: '#3B82F6',
-    orbitalAngle: toAngle(4),
-    orbitalRadius: ORBITAL_RADIUS,
   },
   {
     id: 'digital-wedding-suite',
     index: 5,
-    title: 'Fatima & Ali Digital Wedding Suite',
-    tagline: 'Interactive Event Invitation & Guest RSVP Platform',
-    impactMetric: 'Mobile-first event schedules & real-time online attendance confirmation',
+    title: 'Fatima & Ali Wedding Suite',
+    tagline: 'Interactive Envelope Reveal, Calligraphy & Live Venue Invitation',
+    impactMetric: 'Mobile WhatsApp card UX · Live countdown · Maps routing',
     description:
-      'A custom interactive digital invitation website featuring smooth scroll animations, venue directions, and online guest RSVP verification.',
+      'An animated digital wedding invitation translating a traditional printed family card into a mobile-first web experience with Arabic calligraphy, falling petals, and Google Maps venue directions.',
+    context:
+      'Designed as a bespoke digital invitation shared via WhatsApp with wedding guests, replacing static PDFs with an interactive keepsake.',
     challenge:
-      'Traditional paper invitations lacked real-time attendance tracking or ability to update schedule information dynamically.',
+      'Balancing delicate script/Arabic typography (Great Vibes, Cormorant Garamond, Amiri) and ambient petal motion with smooth mobile Safari/Chrome performance.',
     solution:
-      'Built an accessible, motion-enhanced invitation suite with live event timelines and instant mobile RSVP confirmation.',
+      'Built an interactive tap-to-open envelope reveal transitioning smoothly into the invitation card, live event countdown timer, and one-tap directions.',
+    decision:
+      'Gated invitation animations behind explicit user interaction so mobile browsers decode fonts cleanly before revealing the card.',
     role: 'Frontend & Motion Engineer',
-    year: '2025',
+    year: '2026',
     featured: false,
-    stack: ['Next.js', 'Motion Design', 'Mobile First', 'Vercel'],
-    category: 'Interactive Event Suite',
+    filterGroup: 'apps',
+    category: 'Interactive Invitation',
+    stack: ['Next.js', 'Tailwind CSS', 'Motion UI', 'Google Fonts', 'Vercel'],
     liveUrl: 'https://fatima-ali-wedding.vercel.app',
     displayUrl: 'fatima-ali-wedding.vercel.app',
     image: '/projects/digital-wedding-suite.png',
     githubUrl: 'https://github.com/walione2002-maker/fatima-ali-wedding',
-    accentColor: '#EC4899',
-    orbitalAngle: toAngle(5),
-    orbitalRadius: ORBITAL_RADIUS,
+  },
+  {
+    id: 'royal-events',
+    index: 6,
+    title: 'Royal Events Catering & Decor',
+    tagline: 'Event Planning, Package Builder & Instant Quote Storefront',
+    impactMetric: 'Interactive service filter · Custom package builder · WhatsApp CTA',
+    description:
+      'A warm, conversion-oriented catering and stage decor website covering mehndi, baraat, walima, and corporate gatherings with direct package building and quick quote filtering.',
+    context:
+      'Event clients need to compare catering and decor packages rapidly from mobile phones before reaching out to book dates.',
+    challenge:
+      'Turning dense menu and stage decor options into an approachable, high-trust inquiry experience.',
+    solution:
+      'Created an intuitive hero service/event search bar paired with curated decor galleries, modular package builders, and instant WhatsApp routing.',
+    decision:
+      'Placed service + event-type selection directly above the fold so prospective clients jump straight to relevant packages.',
+    role: 'Web Developer & UI Designer',
+    year: '2026',
+    featured: false,
+    filterGroup: 'commercial',
+    category: 'Events & Hospitality',
+    stack: ['Next.js', 'Tailwind CSS', 'Package Builder', 'Responsive UI'],
+    liveUrl: 'https://royal-events-website.vercel.app',
+    displayUrl: 'royal-events-website.vercel.app',
+    image: '/projects/royal-events.png',
+    githubUrl: 'https://github.com/walione2002-maker/royal-events-website',
   },
 ];
 
-export const projects = PROJECTS;
-
-// FLIP_ROLES (For the Hero 3D Mechanical Split-Flap Switcher)
-export const FLIP_ROLES: FlipRoleItem[] = [
+export const SERVICE_PILLARS: ServicePillar[] = [
   {
-    label: 'Full-Stack Engineer',
-    badgeNote: 'Next.js 14 · TypeScript · Edge',
-    accentClass: 'from-zinc-900 via-slate-800 to-blue-900',
+    number: '01',
+    id: 'websites',
+    title: 'Commercial Websites & Brand Flagships',
+    summary:
+      'Fast, edge-deployed marketing websites and corporate platforms designed to establish credibility in the first 5 seconds and convert visitors into qualified inquiries.',
+    deliverables: [
+      'Custom responsive UI & editorial typography',
+      'Next.js static or hybrid App Router architecture',
+      'Technical SEO, JSON-LD schema & Open Graph setup',
+      'Cloudflare Pages / Vercel edge deployment',
+    ],
+    idealFor: 'Agencies, founders, event brands & B2B companies',
   },
   {
-    label: 'FinTech Architect',
-    badgeNote: 'FAST-NUCES · Market Systems',
-    accentClass: 'from-zinc-900 via-emerald-950 to-emerald-800',
+    number: '02',
+    id: 'ecommerce',
+    title: 'E-Commerce Storefronts & Catalogs',
+    summary:
+      'Mobile-first online stores engineered for fast 3G/4G browsing, intuitive product filtering, variant selection, and frictionless regional or international checkout.',
+    deliverables: [
+      'Multi-angle product galleries & instant category filters',
+      'Slide-out cart, promo logic & order lookup systems',
+      'COD, Cards, Easypaisa/JazzCash & WhatsApp order flows',
+      'Zero-bloat performance optimization for mobile shoppers',
+    ],
+    idealFor: 'D2C brands, retail catalogs & wholesale suppliers',
   },
   {
-    label: '3D WebGL Developer',
-    badgeNote: 'Three.js · R3F · 60 FPS Shaders',
-    accentClass: 'from-zinc-900 via-indigo-950 to-purple-900',
-  },
-  {
-    label: 'Product Engineer',
-    badgeNote: '98+ Core Web Vitals · D2C',
-    accentClass: 'from-zinc-900 via-stone-800 to-amber-900',
+    number: '03',
+    id: 'webapps',
+    title: 'Custom Web Applications & FinTech Interfaces',
+    summary:
+      'Interactive React and TypeScript applications — from drag-and-drop document builders and client dashboards to structured financial analytics tools.',
+    deliverables: [
+      'Strict TypeScript architecture & state management',
+      'Interactive editors, calculators & multi-step workflows',
+      'Vector PDF export, .ics calendars & API integrations',
+      'Accessible, keyboard-friendly component systems',
+    ],
+    idealFor: 'SaaS startups, FinTech teams & internal product tools',
   },
 ];
 
-// DOORS_DATA (The 4 Architectural Doors from 00:04 – 00:14)
-export const DOORS_DATA: DoorConfig[] = [
+export const PROCESS_STEPS: ProcessStep[] = [
   {
-    id: 'web-development',
-    navLabel: 'Web Development',
-    nameplate: 'WEB & E-COMMERCE',
-    title: 'Web Development',
-    subtitleBadge: 'END TO END, FROM DESIGN TO LIVE SITE',
-    roomTitle: 'Web Development',
-    roomDescription:
-      'Commercial websites, luxury brand flagships, and high-converting D2C storefronts engineered end-to-end from layout and motion interaction to responsive front-end, technical SEO, and global edge launch.',
-    colors: {
-      primary: '#2B4C7E',
-      panelDark: '#1B3154',
-      trim: '#3D67A6',
-      glow: 'rgba(59, 130, 246, 0.4)',
-      accentHex: '#60A5FA',
-    },
-    checklist: [
-      'Discovery, conversion funnel mapping & performance budgeting',
-      'UI, editorial typography & mobile-first visual design',
-      'Next.js 14 App Router front-end & instant WhatsApp/modal checkout',
-      'Technical SEO, JSON-LD schema & 98+ Core Web Vitals',
-      'Edge CDN launch, analytics & ongoing production support',
-    ],
-    projectSlugs: ['corpassion-events', 'amirs-kalonji-oil', 'nexus-bay'],
+    step: '01',
+    phase: 'Scope & Plan',
+    title: 'Clarity Before Code',
+    description:
+      'We define business goals, user journeys, content hierarchy, and technical architecture upfront — no vague estimates or surprise scope creep.',
+    deliverable: 'Clear sitemap, scope & timeline',
   },
   {
-    id: 'fintech-apps',
-    navLabel: 'FinTech & Apps',
-    nameplate: 'FINTECH & WEB APPS',
-    title: 'App Development',
-    subtitleBadge: 'FROM THE FIRST IDEA TO THE LIVE SYSTEM',
-    roomTitle: 'FinTech & Web Applications',
-    roomDescription:
-      'Bespoke web applications, corporate agency platforms, and quantitative FinTech interfaces built with strict TypeScript boundaries, real-time state management, and sub-second edge response.',
-    colors: {
-      primary: '#4D4161',
-      panelDark: '#332A42',
-      trim: '#685882',
-      glow: 'rgba(168, 85, 247, 0.4)',
-      accentHex: '#C084FC',
-    },
-    checklist: [
-      'Product scoping, API specification & user flows',
-      'Strict TypeScript component architecture (zero loose any)',
-      'Cross-platform responsive dashboards & FinTech analytics',
-      'Device testing, Zustand state pipelines & staging builds',
-      'Global edge deployment, monitoring & updates',
-    ],
-    projectSlugs: ['nexus-bay', '3d-resume-builder', 'corpassion-events'],
+    step: '02',
+    phase: 'Engineer & Refine',
+    title: 'Responsive Build & Real Device QA',
+    description:
+      'Clean Next.js and TypeScript implementation built mobile-first, tested across real desktop and mobile viewport dimensions for zero overflow or lag.',
+    deliverable: 'Live preview links during build',
   },
   {
-    id: 'spatial-web',
-    navLabel: '3D & Spatial Web',
-    nameplate: '3D & SPATIAL WEB',
-    title: '3D & Spatial Web',
-    subtitleBadge: 'REAL-TIME WEBGL, THREE.JS & SHADER PHYSICS',
-    roomTitle: '3D Spatial Web & Engineering Lab',
-    roomDescription:
-      'Hardware-accelerated Three.js applications, real-time spatial document environments, and our 6-part interactive WebGL shader & physics engineering lab pinned at 60 FPS.',
-    colors: {
-      primary: '#56785F',
-      panelDark: '#395240',
-      trim: '#70997B',
-      glow: 'rgba(52, 211, 153, 0.4)',
-      accentHex: '#34D399',
-    },
-    checklist: [
-      'Three.js & React Three Fiber (R3F) spatial architecture',
-      'Decoupled offscreen canvas textures & 60 FPS render loops',
-      'Physically-based transmission optics, refraction & GLSL shaders',
-      'Interactive 3D document inspection & vector PDF export',
-      'Adaptive GPU quality tiers, DPR clamping & auto-pause lifecycles',
-    ],
-    projectSlugs: ['3d-resume-builder'],
-    includeLab: true,
-  },
-  {
-    id: 'systems-archive',
-    navLabel: 'B2B & Digital Suites',
-    nameplate: 'B2B & DIGITAL SUITES',
-    title: 'B2B & Digital Suites',
-    subtitleBadge: 'COMMERCIAL CATALOGS & BESPOKE INTERACTIVE PLATFORMS',
-    roomTitle: 'Commercial Hubs & Digital Suites',
-    roomDescription:
-      'High-density B2B wholesale product catalogs, interactive digital event suites with live guest RSVP verification, and complete full-stack production handoffs.',
-    colors: {
-      primary: '#AD5736',
-      panelDark: '#7C3C23',
-      trim: '#CA6E4B',
-      glow: 'rgba(251, 146, 60, 0.4)',
-      accentHex: '#FB923C',
-    },
-    checklist: [
-      'Brand, wholesale catalog & audience requirement analysis',
-      'Zero-latency SKU filtering & B2B inquiry quote funnels',
-      'Bespoke interactive event suites & smooth scroll choreography',
-      'Online RSVP verification, venue routing & mobile optimization',
-      'Complete repository documentation & Cloudflare/Vercel handoff',
-    ],
-    projectSlugs: ['federal-sanitary-hub', 'digital-wedding-suite', 'amirs-kalonji-oil'],
+    step: '03',
+    phase: 'Ship & Support',
+    title: 'Edge Launch & Clean Handoff',
+    description:
+      'Production verification covering SEO metadata, speed checks, GitHub repository organization, and zero-downtime deployment to Cloudflare or Vercel.',
+    deliverable: 'Production URL + full source code',
   },
 ];
 
-// TIMELINE_DATA (For the "Let's go back in time" Radial Time-Machine Section)
 export const TIMELINE_DATA: TimelineMilestone[] = [
   {
     id: 'milestone-2026-now',
-    stepIndex: '01 / 06',
     year: '2026',
-    dateRange: 'JAN 2026 — NOW',
-    badgeText: '01 / JAN 2026 - NOW',
-    title: 'Independent Full-Stack & Spatial Web Engineer',
-    subtitle: 'Working for myself, remote-first · Karachi, PK',
-    bullets: [
-      'Websites, full-stack web apps, D2C storefronts and 3D WebGL systems built end-to-end.',
-      'Working directly with international founders, agencies and commercial brands across 6+ live deployments.',
-    ],
-  },
-  {
-    id: 'milestone-2026-mid',
-    stepIndex: '02 / 06',
-    year: '2026',
-    dateRange: 'JUN 2026 — OCT 2026',
-    badgeText: '02 / JUN 2026 - OCT 2026',
-    title: 'Lead Frontend & UI Architect',
-    subtitle: 'Corpassion Events · Zynnco Chauffeurs · Amir Internationals',
-    bullets: [
-      'Engineered luxury corporate platforms, chauffeur booking architectures and D2C e-commerce funnels achieving 98+ mobile Core Web Vitals.',
-      'Built instant WhatsApp API checkout payloads and B2B wholesale commodity portals for pure cold-pressed almond and kalonji oil lines.',
+    period: '2026 — PRESENT',
+    title: 'Independent Full-Stack & E-Commerce Engineer',
+    organization: 'Remote Worldwide · Karachi, Pakistan',
+    details: [
+      'Architected and launched 7+ live commercial web applications spanning D2C storefronts (ZELVYN, Amir’s Kalonji Oil), SaaS tools (Resume Australia), corporate summits (Corpassion Events), and B2B showrooms.',
+      'Focused on lean, static-first Next.js and TypeScript systems that achieve sub-second global loading without bloated runtime overhead.',
     ],
   },
   {
     id: 'milestone-2025-fintech',
-    stepIndex: '03 / 06',
     year: '2025',
-    dateRange: 'AUG 2025 — NOW',
-    badgeText: '03 / AUG 2025 - NOW',
+    period: 'AUG 2025 — PRESENT',
     title: 'B.S. Financial Technology (FinTech)',
-    subtitle: 'FAST National University of Computer & Emerging Sciences (FAST-NUCES), Karachi',
-    bullets: [
-      'Undergraduate degree in Financial Technology combining software systems architecture, quantitative finance and full-stack engineering.',
-      'Executing community service initiatives teaching foundational English and interactive learning systems to Grade 1–3 students in Karachi.',
+    organization: 'FAST-NUCES Karachi',
+    details: [
+      'Undergraduate study at FAST National University of Computer & Emerging Sciences combining software engineering, data systems, and quantitative finance.',
+      'Led community service initiatives teaching foundational English and interactive learning activities to Grade 1–3 students in Karachi.',
     ],
   },
   {
-    id: 'milestone-2025-creative',
-    stepIndex: '04 / 06',
-    year: '2025',
-    dateRange: 'JAN 2025 — AUG 2025',
-    badgeText: '04 / JAN 2025 - AUG 2025',
-    title: 'Creative Technologist & 3D WebGL Developer',
-    subtitle: 'Spatial Web Lab & Commercial Platforms',
-    bullets: [
-      'Architected the 3D Interactive Resume Builder with decoupled offscreen canvas texture rendering pinned at 60 FPS.',
-      'Delivered Nexus Bay, Federal Sanitary & Hardware Hub and bespoke interactive digital event suites on Vercel and Cloudflare Pages.',
-    ],
-  },
-  {
-    id: 'milestone-2024',
-    stepIndex: '05 / 06',
+    id: 'milestone-2024-markets',
     year: '2024',
-    dateRange: 'JAN 2024 — DEC 2024',
-    badgeText: '05 / JAN 2024 - DEC 2024',
+    period: '2024 — PRESENT',
     title: 'Financial Markets Analyst & Web Developer',
-    subtitle: 'Commodities, Crypto & E-Commerce Systems',
-    bullets: [
-      'Applied market structure, risk management and position sizing models across Gold (XAUUSD), Silver, Crude Oil and major digital assets.',
-      'Designed and deployed custom WordPress, Shopify and modern React web storefronts for international client inquiries.',
+    organization: 'Commodities, Risk Modeling & Client Web Systems',
+    details: [
+      'Studied market structure, volatility regimes, and disciplined position-sizing risk models across Gold (XAUUSD), Silver, Crude Oil, and digital assets.',
+      'Began delivering production websites and online storefronts for local businesses and international clients.',
     ],
   },
   {
-    id: 'milestone-2022',
-    stepIndex: '06 / 06',
+    id: 'milestone-2022-foundation',
     year: '2022',
-    dateRange: '2022 — 2025',
-    badgeText: '06 / 2022 - 2025',
-    title: 'Foundational Engineering, GED & Cambridge O-Levels',
-    subtitle: 'Next Step & The Academy · Karachi, Pakistan',
-    bullets: [
-      'Completed Cambridge O-Levels at The Academy and General Education Development (GED) credential at Next Step in Karachi.',
-      'Built deep hands-on hardware and software foundations across Python, JavaScript, custom Android ROM/ADB debugging and automotive systems.',
+    period: '2022 — 2025',
+    title: 'Cambridge O-Levels, GED & Systems Foundations',
+    organization: 'The Academy & Next Step · Karachi',
+    details: [
+      'Completed Cambridge O-Levels at The Academy and GED credential at Next Step in Karachi.',
+      'Built practical foundations in Python, JavaScript, Android debugging/ADB tooling (including HUD Meter), and hardware systems.',
     ],
   },
 ];
-
-// 6 Interactive WebGL Lab Experiments Metadata
-export const EXPERIMENTS: LabExperimentMeta[] = [
-  {
-    id: '01-gyroscopic',
-    number: '01',
-    title: 'Gyroscopic Material Study',
-    tagline: 'Physical Transmission & Gyroscopic Mechanics',
-    description:
-      'A study in real-time transmission optics, refraction index dispersion, and nested gimbal harmonic rotation.',
-    interactionHint: 'Drag to Orbit 3D Gimbal · Switch Shader Modes Below',
-    technology: ['Three.js', 'MeshPhysicalMaterial', 'Gimbal Physics'],
-    modes: ['refraction', 'wireframe', 'kinetic'],
-  },
-  {
-    id: '02-spatial-system',
-    number: '02',
-    title: 'Spatial Interface Architecture',
-    tagline: 'Modular Planar Systems in 3D Space',
-    description:
-      'An exploration of interface layers (client presentation, state, services, database) assembling into a coherent digital product structure.',
-    interactionHint: 'Drag to Inspect Layer Depth · Toggle Exploded View',
-    technology: ['Spatial UI', 'Layered Geometry', 'Isometric Matrix'],
-    modes: ['assembled', 'deconstructed', 'planar'],
-  },
-  {
-    id: '03-kinetic-type',
-    number: '03',
-    title: 'Kinetic Typographic Field',
-    tagline: 'Dynamic Velocity Displacement Sculpture',
-    description:
-      'Beveled 3D letterforms forming "BUILD WITH INTENT". Pointer velocity generates elastic displacement waves with damped return.',
-    interactionHint: 'Move Cursor Across Letters to Generate Force Wave',
-    technology: ['3D Extruded Glyphs', 'Elastic Springs', 'Velocity Physics'],
-    modes: ['harmonic', 'velocity', 'grid'],
-  },
-  {
-    id: '04-signal-architecture',
-    number: '04',
-    title: 'Responsive Signal Architecture',
-    tagline: 'Edge Routing & Packet Flow Simulation',
-    description:
-      'Real-time graph visualization representing global network packets traveling between client devices, edge nodes, and database clusters.',
-    interactionHint: 'Drag to Rotate Topology · Toggle Surge Velocity',
-    technology: ['InstancedMesh', 'Graph Networks', 'Edge Simulation'],
-    modes: ['continuous', 'burst', 'route'],
-  },
-  {
-    id: '05-layout-engine',
-    number: '05',
-    title: 'Generative Layout Engine',
-    tagline: 'Dynamic Grid & Constraint Adaptation',
-    description:
-      'Spatial grid modules that dynamically recalculate aspect ratios, column rhythms, and component scales in real time.',
-    interactionHint: 'Toggle Layout Density Modes · Drag to Inspect',
-    technology: ['Parametric Layouts', 'Dynamic Constraints', 'Interpolation'],
-    modes: ['balanced', 'dense', 'minimal'],
-  },
-  {
-    id: '06-topographic-shader',
-    number: '06',
-    title: 'Topographic Shader Study',
-    tagline: 'Real-time GLSL Surface Displacement',
-    description:
-      'Custom GLSL vertex deformation and contour line shaders generating elevation ridges, ripple interference, and shockwaves.',
-    interactionHint: 'Move Cursor to Generate Elevation Ripples',
-    technology: ['GLSL Shaders', 'Vertex Displacement', 'Contour Mapping'],
-    modes: ['frequencies', 'topography', 'pulse'],
-  },
-];
-
-export const experiments = EXPERIMENTS;

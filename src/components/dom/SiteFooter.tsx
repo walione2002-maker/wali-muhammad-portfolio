@@ -2,132 +2,114 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUp, Github, Linkedin, ArrowUpRight } from 'lucide-react';
-import { usePortfolioStore } from '@/store/usePortfolioStore';
+import { ArrowUp, Github, Linkedin } from 'lucide-react';
+import { SITE_CONFIG } from '@/lib/constants';
+import { PROJECTS } from '@/data/projects';
 
 export function SiteFooter() {
-  const openDoorRoom = usePortfolioStore((s) => s.openDoorRoom);
-  const setProjectModalOpen = usePortfolioStore((s) => s.setProjectModalOpen);
-
-  const handleScrollTop = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (typeof window !== 'undefined' && window.__lenis) {
-      window.__lenis.scrollTo(0);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="bg-[#0B0D0C] text-[#F4F3EE] border-t border-white/10 relative z-10 safe-bottom">
-      <div className="max-w-[1360px] mx-auto px-6 md:px-12 py-12 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start justify-between pb-12 border-b border-white/10">
-          {/* Brand & Academic Credentials */}
-          <div className="md:col-span-5 flex flex-col items-start">
-            <span className="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-[#F4F3EE]">
-              Wali Muhammad
-            </span>
-            <p className="mt-2 text-zinc-400 text-xs sm:text-sm font-mono max-w-sm leading-relaxed">
-              Full-Stack Engineer, FinTech Systems Architect at FAST-NUCES Karachi &amp; 3D WebGL Developer.
+    <footer className="bg-[#111110] text-[#F7F6F2] border-t border-[#272724] safe-bottom">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-[#272724]">
+          {/* Identity */}
+          <div className="lg:col-span-5">
+            <Link href="/" className="inline-flex items-center gap-3 text-[#F7F6F2]">
+              <span className="w-8 h-8 rounded-lg bg-[#F7F6F2] text-[#111110] flex items-center justify-center font-bold text-xs relative">
+                WM
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C84B28] absolute right-1 bottom-1" />
+              </span>
+              <span className="font-semibold text-base tracking-tight">Wali Muhammad</span>
+            </Link>
+            <p className="mt-3 text-sm text-[#9E9B92] max-w-sm leading-relaxed">
+              Full-Stack Web Developer &amp; FinTech undergraduate at FAST-NUCES Karachi.
+              Engineering fast Next.js storefronts, SaaS tools, and commercial platforms.
             </p>
-            <div className="mt-4 flex items-center gap-2 text-xs font-mono text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Available for International Select Engagements</span>
-            </div>
           </div>
 
-          {/* Quick Production Chambers */}
-          <div className="md:col-span-4 flex flex-col items-start">
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-4 font-semibold">
-              Production Chambers
-            </span>
-            <div className="flex flex-col space-y-2.5 text-xs font-mono">
-              <button
-                onClick={() => openDoorRoom('web-development')}
-                className="text-zinc-400 hover:text-white transition-colors text-left flex items-center gap-1.5"
-              >
-                <span>Web Development</span>
-                <ArrowUpRight className="w-3 h-3 opacity-60" />
-              </button>
-              <button
-                onClick={() => openDoorRoom('fintech-apps')}
-                className="text-zinc-400 hover:text-white transition-colors text-left flex items-center gap-1.5"
-              >
-                <span>FinTech &amp; Web Applications</span>
-                <ArrowUpRight className="w-3 h-3 opacity-60" />
-              </button>
-              <button
-                onClick={() => openDoorRoom('spatial-web')}
-                className="text-zinc-400 hover:text-white transition-colors text-left flex items-center gap-1.5"
-              >
-                <span>3D Spatial Web &amp; 60 FPS Lab</span>
-                <ArrowUpRight className="w-3 h-3 opacity-60" />
-              </button>
-              <button
-                onClick={() => openDoorRoom('systems-archive')}
-                className="text-zinc-400 hover:text-white transition-colors text-left flex items-center gap-1.5"
-              >
-                <span>B2B Commercial Hubs &amp; Suites</span>
-                <ArrowUpRight className="w-3 h-3 opacity-60" />
-              </button>
+          {/* Navigation */}
+          <div className="lg:col-span-3">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#8C8980] mb-3.5">
+              Navigation
             </div>
+            <ul className="space-y-2.5 text-sm m-0 p-0 list-none">
+              <li>
+                <Link href="/" className="text-[#D2CFC4] hover:text-white transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/work" className="text-[#D2CFC4] hover:text-white transition-colors">
+                  Work &amp; Case Studies
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="text-[#D2CFC4] hover:text-white transition-colors">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="text-[#D2CFC4] hover:text-white transition-colors">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-[#D2CFC4] hover:text-white transition-colors">
+                  Contact
+                </Link>
+              </li>
+            </ul>
           </div>
 
-          {/* Navigation & Action */}
-          <div className="md:col-span-3 flex flex-col items-start">
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-4 font-semibold">
-              Connect &amp; Inquire
-            </span>
-            <div className="flex flex-col space-y-2.5 text-xs font-mono">
-              <button
-                onClick={() => setProjectModalOpen(true, 'Web & E-Commerce')}
-                className="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors text-left"
-              >
-                Start a Project Consultation ↗
-              </button>
-              <a
-                href="#my-story"
-                className="text-zinc-400 hover:text-white transition-colors"
-              >
-                Time Machine / My Story
-              </a>
-              <Link href="/lab" className="text-zinc-400 hover:text-white transition-colors">
-                Independent 3D Lab
-              </Link>
-              <Link href="/work" className="text-zinc-400 hover:text-white transition-colors">
-                Full Production Archive
-              </Link>
+          {/* Featured Case Studies */}
+          <div className="lg:col-span-4">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#8C8980] mb-3.5">
+              Featured Deployments
             </div>
+            <ul className="space-y-2.5 text-sm m-0 p-0 list-none">
+              {PROJECTS.slice(0, 4).map((p) => (
+                <li key={p.id}>
+                  <Link
+                    href={`/work/${p.id}`}
+                    className="text-[#D2CFC4] hover:text-[#E96C49] transition-colors"
+                  >
+                    {p.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Strip: Copyright, Profiles, and Top Button */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
-          <p>© {new Date().getFullYear()} Wali Muhammad. Engineered with Next.js 14, Three.js &amp; GSAP.</p>
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#8C8980]">
+          <p>© {new Date().getFullYear()} Wali Muhammad · Karachi, Pakistan</p>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4">
             <a
-              href="https://github.com/walione2002-maker"
+              href={SITE_CONFIG.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-white transition-colors p-1"
+              className="p-2 text-[#B8B5AC] hover:text-white transition-colors"
               aria-label="GitHub Profile"
             >
               <Github className="w-4 h-4" />
             </a>
             <a
-              href="https://www.linkedin.com/in/wali-muhammad-2002/"
+              href={SITE_CONFIG.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-white transition-colors p-1"
+              className="p-2 text-[#B8B5AC] hover:text-white transition-colors"
               aria-label="LinkedIn Profile"
             >
               <Linkedin className="w-4 h-4" />
             </a>
             <button
-              onClick={handleScrollTop}
-              className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors py-1 px-2.5 rounded-full border border-white/10 hover:border-white/30"
-              aria-label="Back to top"
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#2D2D2A] hover:border-[#52524C] text-[#D2CFC4] hover:text-white transition-colors"
             >
               <span>Top</span>
               <ArrowUp className="w-3.5 h-3.5" />
