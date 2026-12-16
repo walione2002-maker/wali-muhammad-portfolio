@@ -51,7 +51,7 @@ export function ContactSection() {
 
   const handleWhatsAppSend = () => {
     const text = encodeURIComponent(buildMessageBody());
-    window.open(`https://wa.me/923141151656?text=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/923158567369?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   return (

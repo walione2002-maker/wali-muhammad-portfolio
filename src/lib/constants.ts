@@ -9,9 +9,9 @@ export const SITE_CONFIG = {
     'Portfolio of Wali Muhammad — Full-Stack Web Developer and FinTech undergraduate at FAST-NUCES Karachi. Explore live client storefronts, SaaS tools, and commercial web platforms.',
   url: 'https://devwalimuhammad.pages.dev',
   email: 'walione2002@gmail.com',
-  phone: '+92 314 1151656',
+  phone: '+92 315 8567369',
   whatsappUrl:
-    'https://wa.me/923141151656?text=Hi%20Wali%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.',
+    'https://wa.me/923158567369?text=Hi%20Wali%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.',
   github: 'https://github.com/walione2002-maker',
   linkedin: 'https://www.linkedin.com/in/wali-muhammad-2002/',
   location: 'Karachi, Pakistan',
