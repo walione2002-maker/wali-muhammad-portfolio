@@ -8,6 +8,7 @@ import { PricingSection } from '@/components/dom/PricingSection';
 import { ProcessSection } from '@/components/dom/ProcessSection';
 import { ContactSection } from '@/components/dom/ContactSection';
 import { SiteFooter } from '@/components/dom/SiteFooter';
+import { SpotlightCard } from '@/components/dom/SpotlightCard';
 
 export const metadata: Metadata = {
   title: 'Services & Engineering Process',
@@ -72,28 +73,28 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
 
-      <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#111110]">
+      <div className="min-h-screen flex flex-col text-[#F5F2EB]">
         <Navbar />
         <main id="main-content" className="flex-1">
           <div className="site-container pt-10 sm:pt-14 pb-10">
             <nav
               aria-label="Breadcrumb"
-              className="mb-5 text-xs font-mono text-[#73726B] flex items-center gap-2"
+              className="mb-5 text-xs font-mono text-[#8E8A82] flex items-center gap-2"
             >
-              <Link href="/" className="hover:text-[#111110] transition-colors">
+              <Link href="/" className="hover:text-[#F5F2EB] transition-colors">
                 Home
               </Link>
               <span>/</span>
-              <span className="text-[#C84B28] font-medium">Services</span>
+              <span className="text-[#FF6B35] font-medium">Services</span>
             </nav>
 
-            <h1 className="text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.06] text-[#111110]">
+            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] leading-[1.06] text-[#F5F2EB]">
               Web Engineering{' '}
-              <span className="font-serif italic font-normal text-[#C84B28]">
+              <span className="font-serif italic font-normal text-ember-shimmer">
                 Services.
               </span>
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#52524C] max-w-2xl leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-[#A7A49D] max-w-2xl leading-relaxed">
               Focused, end-to-end execution for businesses, e-commerce brands, and startups needing
               fast, modern websites without agency bloat.
             </p>
@@ -103,20 +104,20 @@ export default function ServicesPage() {
           <ProcessSection />
 
           {/* Practical FAQ */}
-          <section className="py-16 sm:py-20 bg-[#F7F6F2]">
+          <section className="py-16 sm:py-20">
             <div className="site-container">
               <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#C84B28] font-semibold mb-2">
+                  <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#FF6B35] font-semibold mb-2">
                     Common Questions
                   </div>
-                  <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#111110]">
+                  <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F2EB]">
                     Before we start
                   </h2>
                 </div>
                 <Link
                   href="/work"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#111110] hover:text-[#C84B28] transition-colors"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#F5F2EB] hover:text-[#FF814E] transition-colors"
                 >
                   <span>Inspect live client examples</span>
                   <ArrowRight className="w-4 h-4" />
@@ -125,15 +126,12 @@ export default function ServicesPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {FAQS.map((item) => (
-                  <div
-                    key={item.q}
-                    className="p-6 rounded-2xl bg-white border border-[#E2DFD6]"
-                  >
-                    <h3 className="text-base sm:text-lg font-bold text-[#111110] mb-2">
+                  <SpotlightCard key={item.q} className="p-6">
+                    <h3 className="text-base sm:text-lg font-bold text-[#F5F2EB] mb-2">
                       {item.q}
                     </h3>
-                    <p className="text-sm text-[#52524C] leading-relaxed">{item.a}</p>
-                  </div>
+                    <p className="text-sm text-[#A7A49D] leading-relaxed">{item.a}</p>
+                  </SpotlightCard>
                 ))}
               </div>
             </div>

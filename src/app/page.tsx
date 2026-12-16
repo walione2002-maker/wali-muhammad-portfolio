@@ -10,7 +10,7 @@ import { SiteFooter } from '@/components/dom/SiteFooter';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#111110]">
+    <div className="min-h-screen flex flex-col text-[#F5F2EB]">
       <Navbar />
       <main id="main-content" className="flex-1">
         <HeroSection />

@@ -4,10 +4,11 @@ import './globals.css';
 import { getHomeJsonLd } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/constants';
 import { ScrollProgress } from '@/components/dom/ScrollProgress';
+import { AmbientCanvas } from '@/components/dom/AmbientCanvas';
 
 const sans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
   variable: '--font-sans',
 });
@@ -28,7 +29,7 @@ const mono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#F7F6F2',
+  themeColor: '#09090B',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -118,9 +119,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#F7F6F2] text-[#111110] antialiased">
+      <body className="bg-[#09090B] text-[#F5F2EB] antialiased relative">
+        <AmbientCanvas />
         <ScrollProgress />
-        {children}
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   );

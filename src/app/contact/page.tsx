@@ -32,19 +32,19 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
 
-      <div className="min-h-screen flex flex-col bg-[#111110] text-[#F7F6F2]">
+      <div className="min-h-screen flex flex-col text-[#F5F2EB]">
         <Navbar />
         <main id="main-content" className="flex-1">
           <div className="site-container pt-10">
             <nav
               aria-label="Breadcrumb"
-              className="text-xs font-mono text-[#8C8980] flex items-center gap-2"
+              className="text-xs font-mono text-[#8E8A82] flex items-center gap-2"
             >
-              <Link href="/" className="hover:text-white transition-colors">
+              <Link href="/" className="hover:text-[#F5F2EB] transition-colors">
                 Home
               </Link>
               <span>/</span>
-              <span className="text-[#E96C49] font-medium">Contact</span>
+              <span className="text-[#FF6B35] font-medium">Contact</span>
             </nav>
           </div>
           <ContactSection />

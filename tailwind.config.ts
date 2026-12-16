@@ -5,31 +5,36 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: {
-          DEFAULT: '#F7F6F2',
-          elevated: '#FFFFFF',
-          muted: '#EFECE5',
-          border: '#E2DFD6',
+        obsidian: {
+          DEFAULT: '#09090B',
+          elevated: '#111115',
+          card: '#15151A',
+          border: 'rgba(255, 255, 255, 0.09)',
         },
-        ink: {
-          DEFAULT: '#111110',
-          secondary: '#52524C',
-          muted: '#73726B',
-          border: '#272724',
+        alabaster: {
+          DEFAULT: '#F5F2EB',
+          secondary: '#A7A49D',
+          muted: '#8E8A82',
         },
-        signal: {
-          DEFAULT: '#C84B28',
-          hover: '#AE3D1D',
-          soft: '#FDF1ED',
+        ember: {
+          DEFAULT: '#FF6B35',
+          hover: '#FF814E',
+          gold: '#F59E0B',
+          soft: 'rgba(255, 107, 53, 0.14)',
         },
         emerald: {
-          live: '#15803D',
+          live: '#10B981',
         },
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'sans-serif'],
         serif: ['var(--font-serif)', 'Georgia', 'serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      backgroundImage: {
+        'ember-gradient': 'linear-gradient(135deg, #FF6B35 0%, #F59E0B 100%)',
+        'obsidian-radial':
+          'radial-gradient(circle at 50% 0%, rgba(255, 107, 53, 0.14), transparent 60%)',
       },
     },
   },
