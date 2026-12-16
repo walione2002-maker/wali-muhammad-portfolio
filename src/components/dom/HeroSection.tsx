@@ -63,6 +63,14 @@ export function HeroSection() {
               </a>
 
               <a
+                href="#packages"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] text-sm font-mono text-[#C84B28] hover:text-[#111110] font-semibold transition-colors"
+              >
+                <span>50% Off Packages</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+
+              <a
                 href={SITE_CONFIG.github}
                 target="_blank"
                 rel="noopener noreferrer"

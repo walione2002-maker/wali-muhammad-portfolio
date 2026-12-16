@@ -8,6 +8,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 
 const NAV_LINKS = [
   { label: 'Work', href: '/work', homeHref: '/#work' },
+  { label: 'Packages', href: '/services#packages', homeHref: '/#packages' },
   { label: 'Services', href: '/services', homeHref: '/#services' },
   { label: 'About', href: '/about', homeHref: '/#about' },
   { label: 'Contact', href: '/contact', homeHref: '/#contact' },

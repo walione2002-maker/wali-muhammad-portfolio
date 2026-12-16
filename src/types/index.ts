@@ -48,3 +48,19 @@ export interface ProcessStep {
   description: string;
   deliverable: string;
 }
+
+export interface PricingPackage {
+  id: string;
+  badge: string;
+  name: string;
+  tagline: string;
+  standardPrice: string;
+  discountedPrice: string;
+  discountNote: string;
+  deliveryTime: string;
+  popular?: boolean;
+  inquiryScope: string;
+  inquiryBudget: string;
+  features: string[];
+  bonuses: string[];
+}

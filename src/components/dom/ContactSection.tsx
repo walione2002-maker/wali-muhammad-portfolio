@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, Check, Copy, Mail, MessageSquare, Send } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/constants';
+import { BUDGET_OPTIONS } from '@/data/pricing';
 
 const SCOPE_OPTIONS = [
   'Website / Flagship',
@@ -11,21 +12,37 @@ const SCOPE_OPTIONS = [
   'Consultation',
 ];
 
-const BUDGET_OPTIONS = [
-  'Under $1,000',
-  '$1,000 — $2,500',
-  '$2,500 — $5,000+',
-  'Scope Undecided',
-];
-
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [scope, setScope] = useState(SCOPE_OPTIONS[0]);
-  const [budget, setBudget] = useState(BUDGET_OPTIONS[1]);
+  const [budget, setBudget] = useState(BUDGET_OPTIONS[0]);
+  const [selectedPkgNote, setSelectedPkgNote] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Support query params when arriving from subpage package selection
+    const params = new URLSearchParams(window.location.search);
+    const qScope = params.get('scope');
+    const qBudget = params.get('budget');
+    if (qScope && SCOPE_OPTIONS.includes(qScope)) setScope(qScope);
+    if (qBudget && BUDGET_OPTIONS.includes(qBudget)) setBudget(qBudget);
+
+    const onSelectPackage = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ scope?: string; budget?: string; packageName?: string }>).detail;
+      if (!detail) return;
+      if (detail.scope && SCOPE_OPTIONS.includes(detail.scope)) setScope(detail.scope);
+      if (detail.budget && BUDGET_OPTIONS.includes(detail.budget)) setBudget(detail.budget);
+      if (detail.packageName) {
+        setSelectedPkgNote(`50% Off Deal Selected: ${detail.packageName}`);
+      }
+    };
+
+    window.addEventListener('select-package', onSelectPackage);
+    return () => window.removeEventListener('select-package', onSelectPackage);
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -170,11 +187,16 @@ export function ContactSection() {
               onSubmit={handleEmailSubmit}
               className="bg-[#191917] border border-[#2B2B28] rounded-2xl p-6 sm:p-8 space-y-5"
             >
-              <div className="flex items-center justify-between pb-4 border-b border-[#2B2B28]">
-                <h3 className="text-lg sm:text-xl font-bold text-[#F7F6F2]">
-                  Project Brief
-                </h3>
-                <span className="text-xs font-mono text-[#9E9B92]">Direct Inquiry</span>
+              <div className="flex items-center justify-between pb-4 border-b border-[#2B2B28] gap-3">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#F7F6F2]">
+                    Project Brief
+                  </h3>
+                  {selectedPkgNote && (
+                    <p className="text-xs font-mono text-[#22C55E] mt-1">{selectedPkgNote}</p>
+                  )}
+                </div>
+                <span className="text-xs font-mono text-[#E96C49] shrink-0">50% Off Active</span>
               </div>
 
               {/* Project Scope */}

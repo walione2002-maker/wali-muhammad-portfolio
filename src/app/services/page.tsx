@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { SITE_URL, getServicesJsonLd, getBreadcrumbJsonLd } from '@/lib/seo';
 import { Navbar } from '@/components/dom/Navbar';
+import { PricingSection } from '@/components/dom/PricingSection';
 import { ProcessSection } from '@/components/dom/ProcessSection';
 import { ContactSection } from '@/components/dom/ContactSection';
 import { SiteFooter } from '@/components/dom/SiteFooter';
@@ -98,6 +99,7 @@ export default function ServicesPage() {
             </p>
           </div>
 
+          <PricingSection isSubpage />
           <ProcessSection />
 
           {/* Practical FAQ */}
