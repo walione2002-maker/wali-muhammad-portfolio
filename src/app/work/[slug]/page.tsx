@@ -73,7 +73,7 @@ export default function ProjectCaseStudyPage({ params }: Props) {
 
         <main
           id="main-content"
-          className="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-16"
+          className="flex-1 site-container py-10 sm:py-16"
         >
           {/* Breadcrumbs & Back Link */}
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">

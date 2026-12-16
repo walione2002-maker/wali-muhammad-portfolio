@@ -25,7 +25,7 @@ export function AboutSection() {
       aria-labelledby="about-heading"
       className="py-16 sm:py-24 bg-[#F7F6F2] text-[#111110]"
     >
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Sticky Story & Toolkit */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">

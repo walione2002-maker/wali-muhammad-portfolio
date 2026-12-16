@@ -41,7 +41,7 @@ export function Navbar() {
         Skip to main content
       </a>
 
-      <div className="max-w-[1320px] mx-auto h-full px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
+      <div className="site-container h-full flex items-center justify-between gap-4">
         {/* Brand Monogram & Wordmark */}
         <Link
           href="/"

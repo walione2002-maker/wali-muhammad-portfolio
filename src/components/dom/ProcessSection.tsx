@@ -10,7 +10,7 @@ export function ProcessSection() {
       aria-labelledby="services-heading"
       className="py-16 sm:py-24 bg-[#EFECE5] text-[#111110] border-y border-[#E2DFD6]"
     >
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="site-container">
         {/* Capabilities Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>

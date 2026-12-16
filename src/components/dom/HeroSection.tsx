@@ -18,10 +18,10 @@ export function HeroSection() {
     <section
       id="hero"
       aria-label="Introduction"
-      className="bg-[#F7F6F2] text-[#111110] pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 border-b border-[#E2DFD6]"
+      className="bg-[#F7F6F2] text-[#111110] pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 lg:min-h-[calc(100svh-4rem)] lg:flex lg:flex-col lg:justify-between border-b border-[#E2DFD6]"
     >
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="site-container lg:my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
           {/* Left Column: Clear Positioning & Primary Actions */}
           <div className="lg:col-span-7 flex flex-col items-start">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2DFD6] text-[11px] sm:text-xs font-mono text-[#52524C] mb-6 max-w-full">
@@ -29,7 +29,7 @@ export function HeroSection() {
               <span className="truncate">Available for projects · Remote Worldwide</span>
             </div>
 
-            <h1 className="text-[2.35rem] xs:text-[2.75rem] sm:text-[3.5rem] lg:text-[4rem] xl:text-[4.35rem] font-bold tracking-[-0.035em] leading-[1.05] text-[#111110]">
+            <h1 className="text-[2.35rem] xs:text-[2.75rem] sm:text-[3.5rem] lg:text-[4rem] xl:text-[4.5rem] font-bold tracking-[-0.035em] leading-[1.04] text-[#111110]">
               Full-Stack Web Developer building fast{' '}
               <span className="font-serif italic font-normal text-[#C84B28]">
                 commercial digital products.

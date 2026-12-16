@@ -32,7 +32,7 @@ export function WorkShowcase({ standalone = false }: { standalone?: boolean }) {
       aria-labelledby="work-heading"
       className={`${standalone ? 'pt-10 sm:pt-14 pb-16 sm:pb-24' : 'py-16 sm:py-24'} bg-[#F7F6F2] text-[#111110]`}
     >
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="site-container">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>

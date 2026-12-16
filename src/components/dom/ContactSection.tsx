@@ -60,7 +60,7 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
       className="bg-[#111110] text-[#F7F6F2] pt-16 sm:pt-24 pb-16"
     >
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Direct Channels & Positioning */}
           <div className="lg:col-span-5">

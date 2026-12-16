@@ -74,7 +74,7 @@ export default function ServicesPage() {
       <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#111110]">
         <Navbar />
         <main id="main-content" className="flex-1">
-          <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-10">
+          <div className="site-container pt-10 sm:pt-14 pb-10">
             <nav
               aria-label="Breadcrumb"
               className="mb-5 text-xs font-mono text-[#73726B] flex items-center gap-2"
@@ -102,7 +102,7 @@ export default function ServicesPage() {
 
           {/* Practical FAQ */}
           <section className="py-16 sm:py-20 bg-[#F7F6F2]">
-            <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+            <div className="site-container">
               <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
                   <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#C84B28] font-semibold mb-2">

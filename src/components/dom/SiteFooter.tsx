@@ -13,7 +13,7 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-[#111110] text-[#F7F6F2] border-t border-[#272724] safe-bottom">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-12">
+      <div className="site-container py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-[#272724]">
           {/* Identity */}
           <div className="lg:col-span-5">

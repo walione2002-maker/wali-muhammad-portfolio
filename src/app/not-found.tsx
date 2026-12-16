@@ -10,7 +10,7 @@ export default function NotFoundPage() {
       <Navbar />
       <main
         id="main-content"
-        className="flex-1 max-w-[1320px] w-full mx-auto px-5 sm:px-8 lg:px-12 py-24 flex flex-col items-start justify-center"
+        className="flex-1 site-container py-24 flex flex-col items-start justify-center"
       >
         <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#C84B28] font-semibold mb-3">
           404 / Page Not Found

@@ -37,7 +37,7 @@ export default function AboutPage() {
       <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#111110]">
         <Navbar />
         <main id="main-content" className="flex-1">
-          <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-4">
+          <div className="site-container pt-10 sm:pt-14 pb-4">
             <nav
               aria-label="Breadcrumb"
               className="mb-5 text-xs font-mono text-[#73726B] flex items-center gap-2"

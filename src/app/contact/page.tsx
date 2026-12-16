@@ -35,7 +35,7 @@ export default function ContactPage() {
       <div className="min-h-screen flex flex-col bg-[#111110] text-[#F7F6F2]">
         <Navbar />
         <main id="main-content" className="flex-1">
-          <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pt-10">
+          <div className="site-container pt-10">
             <nav
               aria-label="Breadcrumb"
               className="text-xs font-mono text-[#8C8980] flex items-center gap-2"
