@@ -1,11 +1,11 @@
 import { type PricingPackage } from '@/types';
 
 export const BUDGET_OPTIONS = [
-  '$250 — $500 (50% Off · Standard $500–$1,000)',
-  '$500 — $1,000 (50% Off · Standard $1,000–$2,000)',
-  '$1,000 — $2,000 (50% Off · Standard $2,000–$4,000)',
-  '$2,000+ (50% Off · Enterprise / Custom)',
-  'Scope Undecided (50% Launch Rate Applied)',
+  '$278 — Custom Brand & Business Site (50% Off · Standard $556)',
+  '$594 — E-Commerce & Conversion Flagship (50% Off · Standard $1,188)',
+  '$1,056 — Custom SaaS & Web Application (50% Off · Standard $2,112)',
+  '$1,500+ — Custom Enterprise / Multi-System Build (50% Off)',
+  'Scope Undecided — Custom Quote (50% Launch Rate Applied)',
 ];
 
 export const PRICING_PACKAGES: PricingPackage[] = [
@@ -15,8 +15,8 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     name: 'Custom Brand & Business Site',
     tagline:
       'Built from scratch in Next.js — built to outrank and outperform slow WordPress agency templates.',
-    standardPrice: '$500 – $1,000',
-    discountedPrice: '$250 – $500',
+    standardPrice: '$556',
+    discountedPrice: '$278',
     discountNote: '50% OFF · Limited-Time Rate',
     deliveryTime: '5–7 Business Days',
     inquiryScope: 'Website / Flagship',
@@ -40,8 +40,8 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     name: 'E-Commerce & Conversion Flagship',
     tagline:
       'Complete D2C storefront engineered for Pakistani & international sales without Shopify monthly dollar fees.',
-    standardPrice: '$1,000 – $2,000',
-    discountedPrice: '$500 – $1,000',
+    standardPrice: '$1,188',
+    discountedPrice: '$594',
     discountNote: '50% OFF · Limited-Time Rate',
     deliveryTime: '10–14 Business Days',
     popular: true,
@@ -66,8 +66,8 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     name: 'Custom SaaS & Web Application',
     tagline:
       'Bespoke interactive software, client portals, and FinTech/AI interfaces built to US boutique studio standards.',
-    standardPrice: '$2,000 – $4,000',
-    discountedPrice: '$1,000 – $2,000',
+    standardPrice: '$2,112',
+    discountedPrice: '$1,056',
     discountNote: '50% OFF · Limited-Time Rate',
     deliveryTime: '2–4 Weeks',
     inquiryScope: 'SaaS / Web App',
