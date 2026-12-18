@@ -207,7 +207,7 @@ export function Navbar() {
             {/* Gliding Liquid Lens Droplet */}
             <span
               aria-hidden="true"
-              className="liquid-glass-thumb pointer-events-none absolute top-1 bottom-1 rounded-full transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="liquid-glass-thumb pointer-events-none absolute left-0 top-1 bottom-1 rounded-full transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 width: `${thumbStyle.width}px`,
                 transform: `translate3d(${thumbStyle.left}px, 0, 0)`,
@@ -231,8 +231,10 @@ export function Navbar() {
                     if (isHome) setActiveSection(item.id);
                   }}
                   aria-current={!isHome && routeActiveId === item.id ? 'page' : undefined}
-                  className={`relative z-10 text-sm font-medium transition-colors duration-200 px-4 py-1.5 rounded-full ${
-                    isTarget ? 'text-[#F5F2EB] font-semibold' : 'text-[#A7A49D] hover:text-[#F5F2EB]'
+                  className={`relative z-10 inline-flex items-center justify-center whitespace-nowrap text-sm transition-colors duration-200 px-4 py-1.5 rounded-full ${
+                    isTarget
+                      ? 'text-[#F5F2EB] font-semibold'
+                      : 'text-[#A7A49D] font-medium hover:text-[#F5F2EB]'
                   }`}
                 >
                   {item.label}
