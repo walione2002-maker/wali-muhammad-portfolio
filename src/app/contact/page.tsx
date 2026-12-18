@@ -1,23 +1,18 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { SITE_URL, getBreadcrumbJsonLd } from '@/lib/seo';
+import { buildPageMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
 import { Navbar } from '@/components/dom/Navbar';
 import { ContactSection } from '@/components/dom/ContactSection';
 import { SiteFooter } from '@/components/dom/SiteFooter';
 
-export const metadata: Metadata = {
-  title: 'Contact & Project Inquiries',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Contact & Project Inquiry',
+  ogTitle: 'Hire Wali Muhammad — Start a Web Project',
   description:
-    'Start a project with Wali Muhammad — Full-Stack Web Developer in Karachi, Pakistan. Direct WhatsApp, email, and response within 24 hours.',
-  alternates: { canonical: `${SITE_URL}/contact` },
-  openGraph: {
-    title: 'Contact & Project Inquiries | Wali Muhammad',
-    description:
-      'Start a project with Wali Muhammad via WhatsApp or email. Sub-24h response.',
-    url: `${SITE_URL}/contact`,
-  },
-};
+    'Looking to build a fast business website, D2C online store, or custom web app? Message Wali Muhammad on WhatsApp or email for a project estimate within 24 hours.',
+  path: '/contact',
+});
 
 export default function ContactPage() {
   const breadcrumbLd = getBreadcrumbJsonLd([

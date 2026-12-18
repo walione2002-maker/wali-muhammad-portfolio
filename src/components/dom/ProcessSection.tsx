@@ -45,7 +45,7 @@ export function ProcessSection() {
 
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-white/[0.05] border border-white/15 hover:border-[#FF6B35]/60 text-sm font-medium text-[#F5F2EB] transition-colors self-start lg:self-end shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full liquid-glass-btn text-sm font-medium text-[#F5F2EB] self-start lg:self-end shrink-0"
             >
               <span>Detailed Service Breakdown</span>
               <ArrowUpRight className="w-4 h-4" />

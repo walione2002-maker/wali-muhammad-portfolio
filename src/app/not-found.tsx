@@ -1,8 +1,14 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Navbar } from '@/components/dom/Navbar';
 import { SiteFooter } from '@/components/dom/SiteFooter';
+
+export const metadata: Metadata = {
+  title: 'Page Not Found',
+  robots: { index: false, follow: true },
+};
 
 export default function NotFoundPage() {
   return (

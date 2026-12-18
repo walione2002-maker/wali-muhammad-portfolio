@@ -1,8 +1,63 @@
+import type { Metadata } from 'next';
 import { PROJECTS } from '@/data/projects';
 import { SITE_CONFIG } from '@/lib/constants';
 import { type ProjectData } from '@/types';
 
 export const SITE_URL = SITE_CONFIG.url;
+
+interface PageMetadataOptions {
+  title: string;
+  description: string;
+  path: string;
+  ogTitle?: string;
+  ogImage?: { url: string; width: number; height: number; alt: string };
+  ogType?: 'website' | 'article';
+}
+
+const DEFAULT_OG_IMAGE = {
+  url: '/og-image.png',
+  width: 1200,
+  height: 630,
+  alt: 'Wali Muhammad — Full-Stack Web Developer Portfolio',
+};
+
+/**
+ * Ensures subpages preserve openGraph.images, siteName, locale, and matching Twitter cards
+ * because Next.js App Router shallow-merges metadata.openGraph.
+ */
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  ogTitle,
+  ogImage = DEFAULT_OG_IMAGE,
+  ogType = 'website',
+}: PageMetadataOptions): Metadata {
+  const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`;
+  const socialTitle = ogTitle ?? `${title} | Wali Muhammad`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: ogType,
+      locale: 'en_US',
+      url,
+      siteName: 'Wali Muhammad — Portfolio',
+      title: socialTitle,
+      description,
+      images: [ogImage],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: socialTitle,
+      description,
+      images: [ogImage.url],
+      creator: '@walione2002',
+    },
+  };
+}
 
 export function getHomeJsonLd() {
   return {
@@ -22,44 +77,75 @@ export function getHomeJsonLd() {
         url: SITE_URL,
         name: SITE_CONFIG.title,
         isPartOf: { '@id': `${SITE_URL}/#website` },
-        about: { '@id': `${SITE_URL}/#person` },
         primaryImageOfPage: `${SITE_URL}/og-image.png`,
         description: SITE_CONFIG.description,
+        dateCreated: '2026-01-01T00:00:00Z',
+        dateModified: '2026-12-19T00:00:00Z',
+        mainEntity: {
+          '@type': 'Person',
+          '@id': `${SITE_URL}/#person`,
+          name: 'Wali Muhammad',
+          alternateName: 'devwalimuhammad',
+          identifier: 'devwalimuhammad',
+          image: `${SITE_URL}/og-image.png`,
+          jobTitle: 'Full-Stack Web Developer & Digital Product Engineer',
+          description: SITE_CONFIG.description,
+          url: SITE_URL,
+          email: SITE_CONFIG.email,
+          alumniOf: {
+            '@type': 'EducationalOrganization',
+            name: 'FAST National University of Computer and Emerging Sciences (FAST-NUCES Karachi)',
+            url: 'https://khi.nu.edu.pk',
+          },
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Karachi',
+            addressRegion: 'Sindh',
+            addressCountry: 'Pakistan',
+          },
+          sameAs: [SITE_CONFIG.github, SITE_CONFIG.linkedin],
+          knowsAbout: [
+            'Web Development',
+            'Next.js',
+            'React',
+            'TypeScript',
+            'Tailwind CSS',
+            'E-Commerce Development',
+            'FinTech Systems',
+            'Technical SEO',
+            'Cloudflare Pages',
+          ],
+        },
       },
       {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#person`,
-        name: 'Wali Muhammad',
-        alternateName: [
-          'Wali Muhammad Karachi',
-          'Wali Muhammad Developer',
-          'Wali Muhammad FAST-NUCES',
-        ],
-        jobTitle: 'Full-Stack Web Developer & Digital Product Engineer',
+        '@type': 'ProfessionalService',
+        '@id': `${SITE_URL}/#service`,
+        name: 'Wali Muhammad — Web & E-Commerce Engineering',
         url: SITE_URL,
+        image: `${SITE_URL}/og-image.png`,
+        description: SITE_CONFIG.description,
         email: SITE_CONFIG.email,
-        alumniOf: {
-          '@type': 'EducationalOrganization',
-          name: 'FAST National University of Computer and Emerging Sciences (FAST-NUCES Karachi)',
-          url: 'https://khi.nu.edu.pk',
-        },
+        telephone: SITE_CONFIG.phone,
+        priceRange: '$$',
+        founder: { '@id': `${SITE_URL}/#person` },
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Karachi',
           addressRegion: 'Sindh',
-          addressCountry: 'Pakistan',
+          addressCountry: 'PK',
         },
-        sameAs: [SITE_CONFIG.github, SITE_CONFIG.linkedin],
-        knowsAbout: [
-          'Web Development',
-          'Next.js',
-          'React',
-          'TypeScript',
-          'Tailwind CSS',
-          'E-Commerce Development',
-          'FinTech Systems',
-          'Technical SEO',
-          'Cloudflare Pages',
+        areaServed: [
+          { '@type': 'City', name: 'Karachi' },
+          { '@type': 'Country', name: 'Pakistan' },
+          { '@type': 'Country', name: 'United Arab Emirates' },
+          { '@type': 'Country', name: 'United Kingdom' },
+          { '@type': 'Country', name: 'Australia' },
+          'Worldwide',
+        ],
+        serviceType: [
+          'Commercial Website Development',
+          'D2C E-Commerce Storefront Development',
+          'Custom Next.js & TypeScript Web Applications',
         ],
       },
       {
@@ -119,7 +205,34 @@ export function getProjectJsonLd(project: ProjectData) {
   };
 }
 
-export function getServicesJsonLd() {
+export function getWorkJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_URL}/work` },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        name: 'Commercial Web Projects by Wali Muhammad',
+        numberOfItems: PROJECTS.length,
+        itemListElement: PROJECTS.map((p, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: p.title,
+          description: p.tagline,
+          url: `${SITE_URL}/work/${p.id}`,
+        })),
+      },
+    ],
+  };
+}
+
+export function getServicesJsonLd(faqs: { q: string; a: string }[] = []) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -154,6 +267,18 @@ export function getServicesJsonLd() {
           { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
         ],
       },
+      ...(faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: { '@type': 'Answer', text: f.a },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }

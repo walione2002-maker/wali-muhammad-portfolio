@@ -22,6 +22,7 @@ html {
   color: var(--text-alabaster);
   overflow-x: clip;
   font-size: 16px;
+  -webkit-text-size-adjust: 100%;
 }
 
 @media (min-width: 1680px) {
@@ -41,8 +42,8 @@ html {
   max-width: 1720px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 @media (min-width: 640px) {
@@ -71,6 +72,12 @@ body {
   padding: 0;
   min-width: 320px;
   background-color: var(--bg-obsidian);
+  /* Static zero-cost multi-stop studio radial atmosphere behind Liquid Glass */
+  background-image:
+    radial-gradient(ellipse 75% 45% at 75% 8%, rgba(255, 107, 53, 0.13), transparent 65%),
+    radial-gradient(ellipse 65% 40% at 15% 42%, rgba(16, 185, 129, 0.065), transparent 65%),
+    radial-gradient(ellipse 70% 45% at 80% 82%, rgba(245, 158, 11, 0.075), transparent 65%);
+  background-repeat: no-repeat;
   color: var(--text-alabaster);
   font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   text-rendering: optimizeLegibility;
@@ -92,6 +99,22 @@ video {
   max-width: 100%;
 }
 
+button,
+a,
+[role='tab'],
+[role='button'] {
+  touch-action: manipulation;
+}
+
+/* Hide scrollbars cleanly on horizontal mobile strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Architectural Studio Grid & Noise Texture */
 .studio-grid-bg {
   background-image:
@@ -101,53 +124,157 @@ video {
 }
 
 .studio-dot-bg {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 
-.studio-glass {
-  background: linear-gradient(155deg, rgba(25, 25, 31, 0.88) 0%, rgba(14, 14, 18, 0.94) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+/* ============================================================================
+   LOW-POWER LIQUID GLASS SYSTEM (Silent GPU on i5 6th Gen, Android 10 & iOS)
+   - Large cards use zero-blur convex specular gradients (0 idle GPU overhead)
+   - Floating bars/capsules use lightweight single-pass backdrop-filter
+   ============================================================================ */
+
+/* Large Card Liquid Glass (Zero backdrop-filter cost, rich optical glass specular rims) */
+.studio-glass,
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    148deg,
+    rgba(28, 28, 35, 0.92) 0%,
+    rgba(16, 16, 21, 0.94) 50%,
+    rgba(22, 22, 28, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 20px 50px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 16px 38px rgba(0, 0, 0, 0.42);
 }
 
-/* Luminous Headline Accent */
+/* Inline Liquid Glass Capsule (Zero backdrop-filter cost for static/inline pills & segmented controls) */
+.liquid-glass-pill {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.035) 52%,
+    rgba(255, 255, 255, 0.075) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 26px rgba(0, 0, 0, 0.38);
+}
+
+/* Floating Fixed/Sticky Bar Only (Scoped single-pass backdrop blur) */
+.liquid-glass-bar {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.035) 52%,
+    rgba(255, 255, 255, 0.075) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 26px rgba(0, 0, 0, 0.38);
+}
+
+/* Pointer-only Spotlight Card glow (zero JS hydration/state overhead) */
+.spotlight-overlay {
+  display: none;
+}
+
+@media (pointer: fine) and (hover: hover) {
+  .spotlight-overlay {
+    display: block;
+    opacity: var(--spot-opacity, 0);
+    transition: opacity 0.28s ease;
+  }
+}
+
+/* Sliding / Active Liquid Lens Droplet inside Segmented Pills & Navbar */
+.liquid-glass-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.1) 55%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.22),
+    0 4px 12px rgba(0, 0, 0, 0.24);
+}
+
+/* Tactile Liquid Glass Button (Lightweight optical gradient, no heavy blur) */
+.liquid-glass-btn {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.045) 55%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 20px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.liquid-glass-btn:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.075) 55%,
+    rgba(255, 255, 255, 0.13) 100%
+  );
+}
+
+.liquid-glass-btn:active {
+  transform: scale(0.97);
+}
+
+/* Mobile & low-power blur cap for floating bars */
+@media (max-width: 767px) {
+  .liquid-glass-bar {
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    backdrop-filter: blur(8px) saturate(140%);
+  }
+}
+
+/* Luminous Headline Accent (Static gradient: rich visual pop with 0% idle GPU paint) */
 .text-ember-shimmer {
-  background: linear-gradient(120deg, #ff6b35 0%, #ff9f43 45%, #ffd166 70%, #ff6b35 100%);
-  background-size: 200% auto;
+  background: linear-gradient(120deg, #ff6b35 0%, #ff9f43 52%, #ffd166 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmerFlow 8s ease-in-out infinite;
 }
 
-@keyframes shimmerFlow {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-/* Split-Flap Mechanical Flip */
+/* Split-Flap Mechanical Flip (only runs briefly on click/switch) */
 .perspective-1000 {
   perspective: 1000px;
 }
 
 @keyframes flapSwing {
   0% {
-    transform: rotateX(-82deg);
+    transform: rotateX(-75deg);
     opacity: 0;
-  }
-  55% {
-    opacity: 1;
-  }
-  75% {
-    transform: rotateX(10deg);
   }
   100% {
     transform: rotateX(0deg);
@@ -157,14 +284,14 @@ video {
 
 .animate-flap {
   transform-origin: center top;
-  animation: flapSwing 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: flapSwing 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Subtle Entrance & Scroll Reveal */
+/* Subtle One-Shot Entrance */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -173,34 +300,19 @@ video {
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes floatSlow {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
-}
-
-.animate-float-slow {
-  animation: floatSlow 7s ease-in-out infinite;
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Reveal helper driven by IntersectionObserver */
 .reveal-item {
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity;
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-item[data-reveal='pending'] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 18px, 0);
 }
 
 .reveal-item[data-reveal='visible'] {

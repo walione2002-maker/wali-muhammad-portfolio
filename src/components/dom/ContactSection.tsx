@@ -70,8 +70,9 @@ export function ContactSection() {
   };
 
   const handleWhatsAppSend = () => {
+    const phoneDigits = SITE_CONFIG.phone.replace(/\D/g, '');
     const text = encodeURIComponent(buildMessageBody());
-    window.open(`https://wa.me/923158567369?text=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/${phoneDigits}?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -80,10 +81,10 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
       className="relative bg-[#0C0C10]/90 text-[#F5F2EB] pt-16 sm:pt-24 pb-16 border-t border-white/[0.08] overflow-hidden"
     >
-      {/* Subtle warm radial glow behind inquiry portal */}
+      {/* Zero-blur static radial glow behind inquiry portal */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-1/4 w-[480px] h-[320px] rounded-full bg-[#FF6B35]/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 right-1/4 w-[520px] h-[340px] bg-[radial-gradient(ellipse_at_center,rgba(255,107,53,0.14)_0%,transparent_70%)]"
       />
 
       <div className="site-container relative z-10">
@@ -91,11 +92,8 @@ export function ContactSection() {
           {/* Left Column: Direct Channels & Positioning */}
           <div className="lg:col-span-5">
             <Reveal>
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-[#D2CFC4] mb-6">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]" />
-                </span>
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full liquid-glass-pill text-xs font-mono text-[#F5F2EB] mb-6">
+                <span className="w-2 h-2 rounded-full bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
                 <span>Open for freelance &amp; contract work</span>
               </div>
 
@@ -217,8 +215,11 @@ export function ContactSection() {
                   </div>
 
                   {/* Project Scope */}
-                  <div>
-                    <span className="text-xs font-mono uppercase tracking-wider text-[#A7A49D] block mb-2.5">
+                  <div role="radiogroup" aria-labelledby="project-type-label">
+                    <span
+                      id="project-type-label"
+                      className="text-xs font-mono uppercase tracking-wider text-[#A7A49D] block mb-2.5"
+                    >
                       Project Type
                     </span>
                     <div className="grid grid-cols-2 gap-2">
@@ -228,6 +229,8 @@ export function ContactSection() {
                           <button
                             key={item}
                             type="button"
+                            role="radio"
+                            aria-checked={active}
                             onClick={() => setScope(item)}
                             className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-left border transition-all min-h-[42px] ${
                               active
@@ -258,7 +261,7 @@ export function ContactSection() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Sarah Khan"
-                        className="w-full px-4 py-3 rounded-xl bg-[#09090C] border border-white/15 text-[#F5F2EB] placeholder:text-[#76736C] text-sm focus:border-[#FF6B35] focus:outline-none transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-[#09090C]/90 border border-white/15 text-[#F5F2EB] placeholder:text-[#8E8A82] text-base sm:text-sm focus:border-[#FF6B35] focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -276,7 +279,7 @@ export function ContactSection() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="w-full px-4 py-3 rounded-xl bg-[#09090C] border border-white/15 text-[#F5F2EB] placeholder:text-[#76736C] text-sm focus:border-[#FF6B35] focus:outline-none transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-[#09090C]/90 border border-white/15 text-[#F5F2EB] placeholder:text-[#8E8A82] text-base sm:text-sm focus:border-[#FF6B35] focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -293,7 +296,7 @@ export function ContactSection() {
                       id="inquiry-budget"
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#09090C] border border-white/15 text-[#F5F2EB] text-sm focus:border-[#FF6B35] focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[#09090C]/90 border border-white/15 text-[#F5F2EB] text-base sm:text-sm focus:border-[#FF6B35] focus:outline-none transition-colors"
                     >
                       {BUDGET_OPTIONS.map((b) => (
                         <option key={b} value={b} className="bg-[#09090C] text-[#F5F2EB]">
@@ -318,7 +321,7 @@ export function ContactSection() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Share your goals, timeline, or links to reference sites..."
-                      className="w-full px-4 py-3 rounded-xl bg-[#09090C] border border-white/15 text-[#F5F2EB] placeholder:text-[#76736C] text-sm focus:border-[#FF6B35] focus:outline-none resize-none transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[#09090C]/90 border border-white/15 text-[#F5F2EB] placeholder:text-[#8E8A82] text-base sm:text-sm focus:border-[#FF6B35] focus:outline-none resize-none transition-colors"
                     />
                   </div>
 

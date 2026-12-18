@@ -1,33 +1,14 @@
 'use client';
 
 import React from 'react';
-import { ArrowUpRight, Check, Sparkles, ShieldCheck, X } from 'lucide-react';
+import { Check, Sparkles, ShieldCheck, X } from 'lucide-react';
 import { PRICING_PACKAGES, COMPARISON_ROWS } from '@/data/pricing';
 import { SpotlightCard } from '@/components/dom/SpotlightCard';
 import { Reveal } from '@/components/dom/Reveal';
-import { type PricingPackage } from '@/types';
+import { SelectPackageButton } from '@/components/dom/SelectPackageButton';
 
 export function PricingSection({ isSubpage = false }: { isSubpage?: boolean }) {
-  const handleSelectPackage = (pkg: PricingPackage) => {
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(
-        new CustomEvent('select-package', {
-          detail: {
-            scope: pkg.inquiryScope,
-            budget: pkg.inquiryBudget,
-            packageName: pkg.name,
-          },
-        })
-      );
-    }
-
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    } else if (isSubpage) {
-      window.location.href = `/contact?scope=${encodeURIComponent(pkg.inquiryScope)}&budget=${encodeURIComponent(pkg.inquiryBudget)}`;
-    }
-  };
+  void isSubpage;
 
   return (
     <section
@@ -61,7 +42,7 @@ export function PricingSection({ isSubpage = false }: { isSubpage?: boolean }) {
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-mono text-[#D2CFC4] self-start lg:self-end shrink-0">
+            <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full liquid-glass-pill text-xs font-mono text-[#F5F2EB] self-start lg:self-end shrink-0">
               <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0" />
               <span>100% Source Ownership · Zero Hidden Monthly Fees</span>
             </div>
@@ -162,18 +143,14 @@ export function PricingSection({ isSubpage = false }: { isSubpage?: boolean }) {
                           ))}
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() => handleSelectPackage(pkg)}
-                          className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-full text-sm font-bold transition-all ${
-                            isPopular
-                              ? 'bg-gradient-to-r from-[#FF6B35] to-[#F59E0B] text-[#09090B] hover:brightness-110 shadow-[0_0_28px_rgba(255,107,53,0.35)]'
-                              : 'bg-[#F5F2EB] hover:bg-[#FF6B35] text-[#09090B]'
-                          }`}
-                        >
-                          <span>Claim 50% Off Deal</span>
-                          <ArrowUpRight className="w-4 h-4" />
-                        </button>
+                        <SelectPackageButton
+                          pkg={{
+                            name: pkg.name,
+                            inquiryScope: pkg.inquiryScope,
+                            inquiryBudget: pkg.inquiryBudget,
+                            popular: pkg.popular,
+                          }}
+                        />
                       </div>
                     </div>
                   </SpotlightCard>

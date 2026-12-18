@@ -1,14 +1,14 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, BookOpen, Github, Sparkles } from 'lucide-react';
-import { type ProjectData } from '@/types';
+import { type ProjectSummary } from '@/types';
 import { SpotlightCard } from '@/components/dom/SpotlightCard';
+import { ProjectPicture } from '@/components/dom/ProjectPicture';
 
 interface ProjectCardProps {
-  project: ProjectData;
+  project: ProjectSummary;
   reversed?: boolean;
 }
 
@@ -52,13 +52,11 @@ export function ProjectCard({ project, reversed = false }: ProjectCardProps) {
               className="block relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#0D0D11] ring-1 ring-inset ring-white/10"
               aria-label={`Read case study for ${project.title}`}
             >
-              <Image
-                src={project.image}
+              <ProjectPicture
+                imageSlug={project.imageSlug}
                 alt={`Preview of ${project.title}`}
-                fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-                unoptimized
+                className="transition-transform duration-700 ease-out group-hover:scale-[1.035]"
               />
               {/* Subtle vignette + specular sheen harmonizes bright/dark sites inside obsidian */}
               <div
@@ -129,7 +127,7 @@ export function ProjectCard({ project, reversed = false }: ProjectCardProps) {
 
             <Link
               href={`/work/${project.id}`}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[#F5F2EB] text-xs sm:text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full liquid-glass-btn text-[#F5F2EB] text-xs sm:text-sm font-medium"
             >
               <BookOpen className="w-4 h-4 text-[#A7A49D]" />
               <span>Case Study</span>

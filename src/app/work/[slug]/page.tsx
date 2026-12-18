@@ -1,14 +1,14 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, ShieldCheck, Sparkles } from 'lucide-react';
 import { PROJECTS } from '@/data/projects';
-import { getProjectJsonLd, SITE_URL } from '@/lib/seo';
+import { buildPageMetadata, getProjectJsonLd } from '@/lib/seo';
 import { Navbar } from '@/components/dom/Navbar';
 import { SiteFooter } from '@/components/dom/SiteFooter';
 import { SpotlightCard } from '@/components/dom/SpotlightCard';
+import { ProjectPicture } from '@/components/dom/ProjectPicture';
 
 interface Props {
   params: { slug: string };
@@ -22,35 +22,19 @@ export function generateMetadata({ params }: Props): Metadata {
   const project = PROJECTS.find((p) => p.id === params.slug);
   if (!project) return {};
 
-  const title = `${project.title} — Case Study`;
-  const description = `${project.tagline}. ${project.description}`;
-  const url = `${SITE_URL}/work/${project.id}`;
-
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: 'article',
-      url,
-      title: `${project.title} | Case Study by Wali Muhammad`,
-      description,
-      images: [
-        {
-          url: project.image || '/og-image.png',
-          width: 1440,
-          height: 900,
-          alt: `${project.title} preview`,
-        },
-      ],
+  return buildPageMetadata({
+    title: `${project.title} — Case Study`,
+    ogTitle: `${project.title} | Case Study by Wali Muhammad`,
+    description: project.metaDescription,
+    path: `/work/${project.id}`,
+    ogType: 'article',
+    ogImage: {
+      url: project.ogImage,
+      width: 1200,
+      height: 630,
+      alt: `${project.title} preview`,
     },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [project.image || '/og-image.png'],
-    },
-  };
+  });
 }
 
 export default function ProjectCaseStudyPage({ params }: Props) {
@@ -157,14 +141,11 @@ export default function ProjectCaseStudyPage({ params }: Props) {
             </div>
 
             <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#0D0D11] ring-1 ring-inset ring-white/10">
-              <Image
-                src={project.image}
+              <ProjectPicture
+                imageSlug={project.imageSlug}
                 alt={`${project.title} production interface`}
-                fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 960px"
-                className="object-cover object-top"
-                unoptimized
               />
             </div>
           </div>

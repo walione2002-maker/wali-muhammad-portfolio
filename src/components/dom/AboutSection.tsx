@@ -1,37 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Code2, GraduationCap, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, GraduationCap, MapPin, ShieldCheck } from 'lucide-react';
 import { TIMELINE_DATA } from '@/data/projects';
 import { SpotlightCard } from '@/components/dom/SpotlightCard';
 import { Reveal } from '@/components/dom/Reveal';
 import { BrandMark } from '@/components/dom/BrandMark';
-
-const TOOLKIT = [
-  {
-    id: 'frontend',
-    group: 'Frontend & UI',
-    summary: 'Zero-jank interfaces with editorial type and strict component systems.',
-    items: ['Next.js 14', 'React 18', 'TypeScript', 'Tailwind CSS', 'HTML5 / CSS3'],
-  },
-  {
-    id: 'commerce',
-    group: 'Commerce & Product',
-    summary: 'High-converting cart drawers, state sync, drag-and-drop & vector PDF engines.',
-    items: ['D2C Checkout Flows', 'React Context / Zustand', '@dnd-kit', 'React PDF', 'Zod'],
-  },
-  {
-    id: 'platform',
-    group: 'Platform & SEO',
-    summary: 'Edge-cached global delivery, structured schema graphs, and Web Vitals polish.',
-    items: ['Cloudflare Pages', 'Vercel Edge', 'Git / GitHub', 'JSON-LD Schema', 'Core Web Vitals'],
-  },
-];
+import { ToolkitTabs } from '@/components/dom/ToolkitTabs';
 
 export function AboutSection() {
-  const [activeTab, setActiveTab] = useState(TOOLKIT[0].id);
-  const currentGroup = TOOLKIT.find((t) => t.id === activeTab) || TOOLKIT[0];
 
   return (
     <section
@@ -110,62 +88,8 @@ export function AboutSection() {
                 </div>
               </SpotlightCard>
 
-              {/* Interactive Tabbed Stack Explorer */}
-              <div className="mt-5 studio-glass rounded-2xl p-5">
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#A7A49D] font-semibold">
-                    <Code2 className="w-3.5 h-3.5 text-[#FF6B35]" />
-                    <span>Technical Stack</span>
-                  </span>
-                </div>
-
-                <div
-                  role="tablist"
-                  aria-label="Technical stack categories"
-                  className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#09090C] border border-white/[0.08] mb-4"
-                >
-                  {TOOLKIT.map((tab) => {
-                    const active = tab.id === activeTab;
-                    const shortTitle =
-                      tab.id === 'frontend'
-                        ? 'Frontend'
-                        : tab.id === 'commerce'
-                          ? 'Product'
-                          : 'Platform';
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setActiveTab(tab.id)}
-                        className={`py-2 px-2 rounded-lg text-xs font-medium transition-all min-h-[36px] ${
-                          active
-                            ? 'bg-[#1D1D24] text-[#F5F2EB] border border-white/15 font-semibold'
-                            : 'text-[#8E8A82] hover:text-[#F5F2EB]'
-                        }`}
-                      >
-                        {shortTitle}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <p className="text-xs text-[#A7A49D] mb-3 leading-relaxed">
-                  {currentGroup.summary}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {currentGroup.items.map((item) => (
-                    <span
-                      key={item}
-                      className="px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/10 text-xs font-mono text-[#F5F2EB]"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              {/* Interactive Liquid Glass Tabbed Stack Explorer */}
+              <ToolkitTabs />
 
               <div className="mt-6">
                 <Link

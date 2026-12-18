@@ -2,15 +2,15 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUp, Github, Linkedin } from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/constants';
-import { PROJECTS } from '@/data/projects';
+import { PROJECT_SUMMARIES } from '@/data/projects-summary';
 import { BrandMark } from '@/components/dom/BrandMark';
+import { BackToTopButton } from '@/components/dom/BackToTopButton';
+
+const COPYRIGHT_YEAR = new Date().getFullYear();
 
 export function SiteFooter() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <footer className="relative bg-[#070709] text-[#F5F2EB] border-t border-white/[0.08] safe-bottom">
@@ -18,7 +18,7 @@ export function SiteFooter() {
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#FF6B35]/40 to-transparent"
       />
-      <div className="site-container py-12">
+      <div className="site-container py-12 pb-24 md:pb-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/[0.08]">
           {/* Identity */}
           <div className="lg:col-span-5">
@@ -81,7 +81,7 @@ export function SiteFooter() {
               Featured Deployments
             </div>
             <ul className="space-y-2.5 text-sm m-0 p-0 list-none">
-              {PROJECTS.slice(0, 4).map((p) => (
+              {PROJECT_SUMMARIES.slice(0, 4).map((p) => (
                 <li key={p.id}>
                   <Link
                     href={`/work/${p.id}`}
@@ -96,7 +96,7 @@ export function SiteFooter() {
         </div>
 
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#8E8A82]">
-          <p>© {new Date().getFullYear()} Wali Muhammad · Karachi, Pakistan</p>
+          <p>© {COPYRIGHT_YEAR} Wali Muhammad · Karachi, Pakistan</p>
 
           <div className="flex items-center gap-3">
             <a
@@ -117,14 +117,7 @@ export function SiteFooter() {
             >
               <Linkedin className="w-4 h-4" />
             </a>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/10 hover:border-[#FF6B35]/50 text-[#D2CFC4] hover:text-[#F5F2EB] transition-colors"
-            >
-              <span>Top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
+            <BackToTopButton />
           </div>
         </div>
       </div>

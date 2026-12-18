@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { SITE_URL, getServicesJsonLd, getBreadcrumbJsonLd } from '@/lib/seo';
+import { buildPageMetadata, getServicesJsonLd } from '@/lib/seo';
 import { Navbar } from '@/components/dom/Navbar';
 import { PricingSection } from '@/components/dom/PricingSection';
 import { ProcessSection } from '@/components/dom/ProcessSection';
@@ -10,18 +10,12 @@ import { ContactSection } from '@/components/dom/ContactSection';
 import { SiteFooter } from '@/components/dom/SiteFooter';
 import { SpotlightCard } from '@/components/dom/SpotlightCard';
 
-export const metadata: Metadata = {
-  title: 'Services & Engineering Process',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Web Development Services & Packages',
   description:
-    'Commercial websites, D2C e-commerce storefronts, and custom Next.js/TypeScript web applications built by Wali Muhammad.',
-  alternates: { canonical: `${SITE_URL}/services` },
-  openGraph: {
-    title: 'Services & Engineering Process | Wali Muhammad',
-    description:
-      'Commercial websites, D2C e-commerce storefronts, and custom Next.js/TypeScript web applications built by Wali Muhammad.',
-    url: `${SITE_URL}/services`,
-  },
-};
+    'Custom Next.js business websites, D2C e-commerce storefronts without monthly platform bloat, and TypeScript SaaS apps. Transparent packages and 1–3 week delivery.',
+  path: '/services',
+});
 
 const FAQS = [
   {
@@ -43,34 +37,13 @@ const FAQS = [
 ];
 
 export default function ServicesPage() {
-  const breadcrumbLd = getBreadcrumbJsonLd([
-    { name: 'Home', url: '/' },
-    { name: 'Services', url: '/services' },
-  ]);
-  const servicesLd = getServicesJsonLd();
-  const faqLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQS.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  };
+  const servicesLd = getServicesJsonLd(FAQS);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
-      />
-      <script
-        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
 
       <div className="min-h-screen flex flex-col text-[#F5F2EB]">

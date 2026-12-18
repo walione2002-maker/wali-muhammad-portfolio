@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { getHomeJsonLd } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/constants';
 import { ScrollProgress } from '@/components/dom/ScrollProgress';
 import { AmbientCanvas } from '@/components/dom/AmbientCanvas';
+import { MobileLiquidDock } from '@/components/dom/MobileLiquidDock';
 
 const sans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
   variable: '--font-sans',
 });
@@ -23,7 +22,6 @@ const serif = Instrument_Serif({
 
 const mono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-mono',
 });
@@ -43,15 +41,16 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   keywords: [
+    'Hire Next.js Developer',
+    'Web Developer Karachi',
+    'Freelance Next.js Developer Pakistan',
+    'D2C E-Commerce Storefront Developer',
+    'Custom Business Website Developer',
+    'React TypeScript SaaS Engineer',
+    'Cloudflare Pages Next.js Developer',
+    'Shopify Alternative Static Storefront',
     'Wali Muhammad',
-    'Wali Muhammad Karachi',
     'Wali Muhammad Web Developer',
-    'Wali Muhammad FAST-NUCES',
-    'Wali Muhammad Portfolio',
-    'Full-Stack Next.js Developer Pakistan',
-    'Freelance React & TypeScript Engineer',
-    'D2C E-Commerce Developer',
-    'FinTech Student Developer',
   ],
   authors: [{ name: 'Wali Muhammad', url: SITE_CONFIG.url }],
   creator: 'Wali Muhammad',
@@ -96,8 +95,8 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: SITE_CONFIG.url,
+  verification: {
+    google: '_-bKkANWvnbRqsJZbWio3_WQwanfFBdyFsRFSH2Zs-U',
   },
 };
 
@@ -106,23 +105,16 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const jsonLd = getHomeJsonLd();
-
   return (
     <html
       lang="en"
       className={`${sans.variable} ${serif.variable} ${mono.variable}`}
     >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
       <body className="bg-[#09090B] text-[#F5F2EB] antialiased relative">
         <AmbientCanvas />
         <ScrollProgress />
         <div className="relative z-10">{children}</div>
+        <MobileLiquidDock />
       </body>
     </html>
   );

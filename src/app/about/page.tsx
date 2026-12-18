@@ -2,24 +2,19 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { SITE_URL, getBreadcrumbJsonLd } from '@/lib/seo';
+import { buildPageMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
 import { Navbar } from '@/components/dom/Navbar';
 import { AboutSection } from '@/components/dom/AboutSection';
 import { ContactSection } from '@/components/dom/ContactSection';
 import { SiteFooter } from '@/components/dom/SiteFooter';
 
-export const metadata: Metadata = {
-  title: 'About Wali Muhammad',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'About',
+  ogTitle: 'About Wali Muhammad | Full-Stack Web Developer',
   description:
     'Background, FAST-NUCES FinTech studies, technical toolkit, and career timeline of Wali Muhammad — Full-Stack Web Developer in Karachi, Pakistan.',
-  alternates: { canonical: `${SITE_URL}/about` },
-  openGraph: {
-    title: 'About Wali Muhammad | Full-Stack Web Developer',
-    description:
-      'Background, FAST-NUCES FinTech studies, technical toolkit, and career timeline of Wali Muhammad.',
-    url: `${SITE_URL}/about`,
-  },
-};
+  path: '/about',
+});
 
 export default function AboutPage() {
   const breadcrumbLd = getBreadcrumbJsonLd([

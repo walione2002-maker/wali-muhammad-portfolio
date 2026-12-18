@@ -1,15 +1,12 @@
 export type ProjectFilterGroup = 'all' | 'ecommerce' | 'apps' | 'commercial';
 
-export interface ProjectData {
+export interface ProjectSummary {
   id: string;
   index: number;
   title: string;
   tagline: string;
   description: string;
-  context: string;
-  challenge: string;
-  solution: string;
-  decision: string;
+  metaDescription: string;
   impactMetric: string;
   role: string;
   year: string;
@@ -19,8 +16,17 @@ export interface ProjectData {
   stack: string[];
   liveUrl: string;
   displayUrl: string;
+  imageSlug: string;
   image: string;
+  ogImage: string;
   githubUrl: string;
+}
+
+export interface ProjectData extends ProjectSummary {
+  context: string;
+  challenge: string;
+  solution: string;
+  decision: string;
 }
 
 export interface ServicePillar {

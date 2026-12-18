@@ -12,7 +12,9 @@ interface SpotlightCardProps {
 }
 
 /**
- * Interactive dark studio glass card with zero-rerender pointer spotlight aura.
+ * Interactive Liquid Glass studio card.
+ * Spotlight overlay is gated in CSS by @media (pointer: fine) and (hover: hover),
+ * avoiding per-card useEffect/useState hydration bursts across the page.
  */
 export function SpotlightCard({
   children,
@@ -28,10 +30,8 @@ export function SpotlightCard({
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    el.style.setProperty('--spot-x', `${x}px`);
-    el.style.setProperty('--spot-y', `${y}px`);
+    el.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
     el.style.setProperty('--spot-opacity', '1');
   };
 
@@ -41,43 +41,30 @@ export function SpotlightCard({
     el.style.setProperty('--spot-opacity', '0');
   };
 
-  const inner = (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className={`relative h-full overflow-hidden studio-glass rounded-2xl transition-[border-color,transform,box-shadow] duration-300 hover:border-white/20 ${className}`}
-      style={
-        {
-          '--spot-x': '50%',
-          '--spot-y': '50%',
-          '--spot-opacity': '0',
-        } as React.CSSProperties
-      }
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300"
-        style={{
-          opacity: 'var(--spot-opacity)',
-          background: `radial-gradient(520px circle at var(--spot-x) var(--spot-y), ${spotlightColor}, transparent 45%)`,
-        }}
-      />
-      <div className="relative z-10 h-full">{children}</div>
-    </div>
-  );
-
-  if (Tag === 'div') {
-    return (
-      <div id={id} aria-labelledby={ariaLabelledBy} className="h-full">
-        {inner}
-      </div>
-    );
-  }
-
   return (
     <Tag id={id} aria-labelledby={ariaLabelledBy} className="h-full">
-      {inner}
+      <div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className={`relative h-full overflow-hidden liquid-glass rounded-2xl transition-[border-color,box-shadow] duration-200 hover:border-white/25 ${className}`}
+      >
+        {/* Top specular glass glint */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"
+        />
+
+        <div
+          aria-hidden="true"
+          className="spotlight-overlay pointer-events-none absolute -inset-px rounded-2xl"
+          style={{
+            background: `radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${spotlightColor}, transparent 45%)`,
+          }}
+        />
+
+        <div className="relative z-10 h-full">{children}</div>
+      </div>
     </Tag>
   );
 }

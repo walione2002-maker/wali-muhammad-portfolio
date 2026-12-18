@@ -1,17 +1,17 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
-import { PROJECTS } from '@/data/projects';
+import { PROJECT_SUMMARIES } from '@/data/projects-summary';
 import { ProjectCard } from '@/components/dom/ProjectCard';
 import { SpotlightCard } from '@/components/dom/SpotlightCard';
 import { Reveal } from '@/components/dom/Reveal';
+import { ProjectPicture } from '@/components/dom/ProjectPicture';
 import { type ProjectFilterGroup } from '@/types';
 
 const FILTER_TABS: { id: ProjectFilterGroup; label: string }[] = [
-  { id: 'all', label: `All Work (${PROJECTS.length})` },
+  { id: 'all', label: `All Work (${PROJECT_SUMMARIES.length})` },
   { id: 'ecommerce', label: 'E-Commerce' },
   { id: 'apps', label: 'SaaS & Web Apps' },
   { id: 'commercial', label: 'Commercial & Events' },
@@ -22,8 +22,8 @@ export function WorkShowcase({ standalone = false }: { standalone?: boolean }) {
 
   const filtered =
     filter === 'all'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.filterGroup === filter);
+      ? PROJECT_SUMMARIES
+      : PROJECT_SUMMARIES.filter((project) => project.filterGroup === filter);
 
   const featuredList = filter === 'all' ? filtered.filter((p) => p.featured) : filtered;
   const secondaryList = filter === 'all' ? filtered.filter((p) => !p.featured) : [];
@@ -84,7 +84,7 @@ export function WorkShowcase({ standalone = false }: { standalone?: boolean }) {
             {!standalone && (
               <Link
                 href="/work"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-white/[0.05] border border-white/15 hover:border-[#FF6B35]/60 text-sm font-medium text-[#F5F2EB] transition-all self-start lg:self-end shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-full liquid-glass-btn text-sm font-medium text-[#F5F2EB] self-start lg:self-end shrink-0"
               >
                 <span>All Case Studies</span>
                 <ArrowRight className="w-4 h-4" />
@@ -93,34 +93,53 @@ export function WorkShowcase({ standalone = false }: { standalone?: boolean }) {
           </div>
         </Reveal>
 
-        {/* Category Filter Bar */}
-        <div
-          role="tablist"
-          aria-label="Filter projects by category"
-          className="flex flex-wrap items-center gap-2 mb-8 sm:mb-10"
-        >
-          {FILTER_TABS.map((tab) => {
-            const active = filter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setFilter(tab.id)}
-                className={`px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium transition-all border ${
-                  active
-                    ? 'bg-gradient-to-r from-[#FF6B35] to-[#F59E0B] text-[#09090B] border-transparent font-bold shadow-[0_0_20px_rgba(255,107,53,0.3)]'
-                    : 'bg-white/[0.04] text-[#A7A49D] border-white/10 hover:border-white/25 hover:text-[#F5F2EB]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+        {/* Category Filter Bar (Liquid Glass Segmented Pill, horizontal-scroll friendly on mobile) */}
+        <div className="mb-8 sm:mb-10 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar">
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="inline-flex items-center gap-1 p-1.5 rounded-full liquid-glass-pill min-w-max"
+          >
+            {FILTER_TABS.map((tab, tabIdx) => {
+              const active = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  id={`work-tab-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-controls="work-tabpanel"
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => setFilter(tab.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowRight') {
+                      e.preventDefault();
+                      setFilter(FILTER_TABS[(tabIdx + 1) % FILTER_TABS.length].id);
+                    } else if (e.key === 'ArrowLeft') {
+                      e.preventDefault();
+                      setFilter(FILTER_TABS[(tabIdx - 1 + FILTER_TABS.length) % FILTER_TABS.length].id);
+                    }
+                  }}
+                  className={`px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
+                    active
+                      ? 'liquid-glass-thumb text-[#F5F2EB] font-semibold'
+                      : 'text-[#A7A49D] hover:text-[#F5F2EB]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Featured Editorial Spotlight Cards */}
+        <div
+          id="work-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`work-tab-${filter}`}
+        >
         <div className="space-y-6 sm:space-y-7">
           {featuredList.map((project, idx) => (
             <Reveal key={project.id} delay={Math.min(idx * 60, 180)}>
@@ -159,13 +178,11 @@ export function WorkShowcase({ standalone = false }: { standalone?: boolean }) {
                             href={`/work/${proj.id}`}
                             className="block relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#0D0D11] ring-1 ring-inset ring-white/15"
                           >
-                            <Image
-                              src={proj.image}
+                            <ProjectPicture
+                              imageSlug={proj.imageSlug}
                               alt={`Screenshot of ${proj.title}`}
-                              fill
                               sizes="(max-width: 768px) 100vw, 33vw"
-                              className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-                              unoptimized
+                              className="transition-transform duration-700 group-hover:scale-[1.04]"
                             />
                             <div
                               aria-hidden="true"
@@ -245,6 +262,7 @@ export function WorkShowcase({ standalone = false }: { standalone?: boolean }) {
             </div>
           </Reveal>
         )}
+        </div>
       </div>
     </section>
   );

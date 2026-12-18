@@ -1,12 +1,12 @@
 export const SITE_CONFIG = {
   name: 'Wali Muhammad',
   shortName: 'Wali',
-  role: 'Full-Stack Web Developer & FinTech Undergraduate',
-  title: 'Wali Muhammad — Full-Stack Web Developer & Digital Product Engineer',
+  role: 'Full-Stack Next.js, E-Commerce & SaaS Web Developer',
+  title: 'Wali Muhammad — Next.js, D2C E-Commerce & SaaS Web Developer',
   tagline:
     'Building fast commercial websites, D2C e-commerce storefronts, and custom Next.js web applications.',
   description:
-    'Portfolio of Wali Muhammad — Full-Stack Web Developer and FinTech undergraduate at FAST-NUCES Karachi. Explore live client storefronts, SaaS tools, and commercial web platforms.',
+    'Hire Wali Muhammad for fast Next.js business websites, D2C e-commerce storefronts, and custom TypeScript SaaS apps. Based in Karachi, Pakistan — serving clients worldwide.',
   url: 'https://devwalimuhammad.pages.dev',
   email: 'walione2002@gmail.com',
   phone: '+92 315 8567369',
