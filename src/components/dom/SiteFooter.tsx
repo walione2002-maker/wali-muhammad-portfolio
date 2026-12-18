@@ -37,7 +37,7 @@ export function SiteFooter() {
             <div className="text-xs font-mono uppercase tracking-wider text-[#8E8A82] mb-3.5">
               Navigation
             </div>
-            <ul className="space-y-2.5 text-sm m-0 p-0 list-none">
+            <ul className="space-y-2.5 text-sm list-none">
               <li>
                 <Link href="/" className="text-[#D2CFC4] hover:text-[#FF814E] transition-colors">
                   Home
@@ -80,7 +80,7 @@ export function SiteFooter() {
             <div className="text-xs font-mono uppercase tracking-wider text-[#8E8A82] mb-3.5">
               Featured Deployments
             </div>
-            <ul className="space-y-2.5 text-sm m-0 p-0 list-none">
+            <ul className="space-y-2.5 text-sm list-none">
               {PROJECT_SUMMARIES.slice(0, 4).map((p) => (
                 <li key={p.id}>
                   <Link
@@ -103,7 +103,7 @@ export function SiteFooter() {
               href={SITE_CONFIG.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[#A7A49D] hover:text-[#F5F2EB] hover:border-white/20 transition-colors"
+              className="w-9 h-9 inline-flex items-center justify-center rounded-full bg-white/[0.04] border border-white/[0.08] text-[#A7A49D] hover:text-[#F5F2EB] hover:border-white/20 transition-colors"
               aria-label="GitHub Profile"
             >
               <Github className="w-4 h-4" />
@@ -112,7 +112,7 @@ export function SiteFooter() {
               href={SITE_CONFIG.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[#A7A49D] hover:text-[#F5F2EB] hover:border-white/20 transition-colors"
+              className="w-9 h-9 inline-flex items-center justify-center rounded-full bg-white/[0.04] border border-white/[0.08] text-[#A7A49D] hover:text-[#F5F2EB] hover:border-white/20 transition-colors"
               aria-label="LinkedIn Profile"
             >
               <Linkedin className="w-4 h-4" />

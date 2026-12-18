@@ -176,7 +176,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 inset-x-0 z-40 h-16 bg-[#09090B]/75 [-webkit-backdrop-filter:blur(14px)_saturate(155%)] backdrop-blur-md border-b border-white/[0.09] safe-top">
+      <header className="sticky top-0 inset-x-0 z-40 h-16 bg-[#09090B]/75 [-webkit-backdrop-filter:blur(12px)_saturate(150%)] backdrop-blur-md border-b border-white/[0.09] safe-top">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
@@ -245,14 +245,14 @@ export function Navbar() {
 
           {/* Desktop Right Actions */}
           <div className="hidden md:flex items-center gap-3 shrink-0">
-            <span className="hidden lg:inline-flex items-center gap-2 text-xs font-mono text-[#D2CFC4] px-3.5 py-1.5 rounded-full liquid-glass-pill">
+            <span className="hidden lg:inline-flex items-center gap-2 h-9 text-xs font-mono text-[#D2CFC4] px-3.5 rounded-full liquid-glass-pill">
               <span className="w-2 h-2 rounded-full bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
               <span>Karachi · {pktTime}</span>
             </span>
 
             <Link
               href={isHome ? '/#contact' : '/contact'}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#FF6B35] to-[#F59E0B] text-[#09090B] hover:brightness-110 text-sm font-semibold transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_24px_rgba(255,107,53,0.3)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_0_32px_rgba(255,107,53,0.5)]"
+              className="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-full bg-gradient-to-r from-[#FF6B35] to-[#F59E0B] text-[#09090B] hover:brightness-110 text-sm font-semibold transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_24px_rgba(255,107,53,0.3)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_0_32px_rgba(255,107,53,0.5)]"
             >
               <span>Start a Project</span>
               <ArrowUpRight className="w-4 h-4" />

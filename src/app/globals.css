@@ -152,6 +152,11 @@ a,
     0 16px 38px rgba(0, 0, 0, 0.42);
 }
 
+/* Highlighted Popular Card Liquid Glass (keeps warm ember gradient over .liquid-glass) */
+.liquid-glass-popular {
+  background: linear-gradient(180deg, rgba(28, 22, 19, 0.96) 0%, rgba(15, 15, 19, 0.98) 100%);
+}
+
 /* Inline Liquid Glass Capsule (Zero backdrop-filter cost for static/inline pills & segmented controls) */
 .liquid-glass-pill {
   position: relative;
@@ -258,12 +263,15 @@ a,
   }
 }
 
-/* Luminous Headline Accent (Static gradient: rich visual pop with 0% idle GPU paint) */
+/* Luminous Headline Accent (padding prevents italic serif background-clip overhang clipping) */
 .text-ember-shimmer {
   background: linear-gradient(120deg, #ff6b35 0%, #ff9f43 52%, #ffd166 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  padding-right: 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 /* Split-Flap Mechanical Flip (only runs briefly on click/switch) */

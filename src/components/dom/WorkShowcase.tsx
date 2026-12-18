@@ -121,10 +121,10 @@ export function WorkShowcase({ standalone = false }: { standalone?: boolean }) {
                       setFilter(FILTER_TABS[(tabIdx - 1 + FILTER_TABS.length) % FILTER_TABS.length].id);
                     }
                   }}
-                  className={`px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
+                  className={`inline-flex items-center justify-center px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm transition-all whitespace-nowrap ${
                     active
                       ? 'liquid-glass-thumb text-[#F5F2EB] font-semibold'
-                      : 'text-[#A7A49D] hover:text-[#F5F2EB]'
+                      : 'border border-transparent text-[#A7A49D] font-medium hover:text-[#F5F2EB]'
                   }`}
                 >
                   {tab.label}

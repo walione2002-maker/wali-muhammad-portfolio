@@ -121,7 +121,7 @@ export function HeroSection() {
 
             <h1 className="text-[clamp(2.15rem,6vw,4.65rem)] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#F5F2EB]">
               Engineering fast{' '}
-              <span className="font-serif italic font-normal text-ember-shimmer pr-1">
+              <span className="font-serif italic font-normal text-ember-shimmer">
                 commercial digital
               </span>{' '}
               products.
@@ -267,13 +267,13 @@ export function HeroSection() {
                           handleSelectPreview((idx - 1 + previewProjects.length) % previewProjects.length);
                         }
                       }}
-                      className={`py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-all truncate min-h-[38px] ${
+                      className={`inline-flex items-center justify-center min-w-0 py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs transition-all min-h-[38px] ${
                         isActive
                           ? 'liquid-glass-thumb text-[#F5F2EB] font-semibold'
-                          : 'text-[#A7A49D] hover:text-[#F5F2EB]'
+                          : 'border border-transparent text-[#A7A49D] font-medium hover:text-[#F5F2EB]'
                       }`}
                     >
-                      {shortLabel}
+                      <span className="truncate">{shortLabel}</span>
                     </button>
                   );
                 })}

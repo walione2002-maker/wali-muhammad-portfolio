@@ -125,7 +125,7 @@ export function AboutSection() {
                     <div key={item.id} className="relative group">
                       {/* Node Dot */}
                       <span
-                        className={`absolute -left-[30px] sm:-left-[38px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-[#09090B] ${
+                        className={`absolute -left-[30px] sm:-left-[38px] top-1 w-3.5 h-3.5 rounded-full border-2 border-[#09090B] ${
                           idx === 0
                             ? 'bg-[#FF6B35] shadow-[0_0_14px_rgba(255,107,53,0.85)]'
                             : 'bg-[#F5F2EB]/70 group-hover:bg-[#FF6B35] transition-colors'
@@ -146,7 +146,7 @@ export function AboutSection() {
                         {item.organization}
                       </div>
 
-                      <ul className="space-y-2 m-0 p-0 list-none">
+                      <ul className="space-y-2 list-none">
                         {item.details.map((detail) => (
                           <li
                             key={detail}

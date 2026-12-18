@@ -12,7 +12,7 @@ export function BackToTopButton() {
     <button
       type="button"
       onClick={scrollToTop}
-      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/10 hover:border-[#FF6B35]/50 text-[#D2CFC4] hover:text-[#F5F2EB] transition-colors"
+      className="h-9 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-full bg-white/[0.04] border border-white/10 hover:border-[#FF6B35]/50 text-[#D2CFC4] hover:text-[#F5F2EB] transition-colors"
     >
       <span>Top</span>
       <ArrowUp className="w-3.5 h-3.5" />

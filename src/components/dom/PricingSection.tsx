@@ -54,7 +54,7 @@ export function PricingSection({ isSubpage = false }: { isSubpage?: boolean }) {
           {PRICING_PACKAGES.map((pkg, idx) => {
             const isPopular = Boolean(pkg.popular);
             return (
-              <Reveal key={pkg.id} delay={idx * 70}>
+              <Reveal key={pkg.id} delay={idx * 70} className="h-full">
                 <div
                   className={`h-full rounded-2xl p-[1px] ${
                     isPopular
@@ -64,9 +64,7 @@ export function PricingSection({ isSubpage = false }: { isSubpage?: boolean }) {
                 >
                   <SpotlightCard
                     className={`h-full p-6 sm:p-8 flex flex-col justify-between ${
-                      isPopular
-                        ? '!border-transparent bg-gradient-to-b from-[#1A1614] to-[#101014]'
-                        : ''
+                      isPopular ? '!rounded-[15px] !border-transparent liquid-glass-popular' : ''
                     }`}
                     spotlightColor={
                       isPopular
@@ -117,7 +115,7 @@ export function PricingSection({ isSubpage = false }: { isSubpage?: boolean }) {
                         </div>
 
                         {/* Feature List */}
-                        <ul className="mt-6 pt-5 border-t border-white/[0.08] space-y-3 m-0 p-0 list-none">
+                        <ul className="mt-6 pt-5 border-t border-white/[0.08] space-y-3 list-none">
                           {pkg.features.map((feat) => (
                             <li
                               key={feat}

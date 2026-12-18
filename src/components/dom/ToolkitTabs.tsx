@@ -66,10 +66,10 @@ export function ToolkitTabs() {
                   setActiveTab(TOOLKIT[(idx - 1 + TOOLKIT.length) % TOOLKIT.length].id);
                 }
               }}
-              className={`py-2 px-2 rounded-full text-xs font-medium transition-all min-h-[38px] ${
+              className={`inline-flex items-center justify-center py-2 px-2 rounded-full text-xs transition-all min-h-[38px] ${
                 active
                   ? 'liquid-glass-thumb text-[#F5F2EB] font-semibold'
-                  : 'text-[#A7A49D] hover:text-[#F5F2EB]'
+                  : 'border border-transparent text-[#A7A49D] font-medium hover:text-[#F5F2EB]'
               }`}
             >
               {tab.shortTitle}

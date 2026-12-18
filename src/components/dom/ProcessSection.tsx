@@ -58,7 +58,7 @@ export function ProcessSection() {
           {SERVICE_PILLARS.map((pillar, idx) => {
             const Icon = PILLAR_ICONS[idx] || Layers;
             return (
-              <Reveal key={pillar.id} delay={idx * 70}>
+              <Reveal key={pillar.id} delay={idx * 70} className="h-full">
                 <SpotlightCard className="p-6 sm:p-8 flex flex-col justify-between h-full">
                   <div className="flex flex-col h-full justify-between">
                     <div>
@@ -84,7 +84,7 @@ export function ProcessSection() {
                         {pillar.summary}
                       </p>
 
-                      <ul className="space-y-2.5 pt-5 border-t border-white/[0.08] m-0 p-0 list-none">
+                      <ul className="space-y-2.5 pt-5 border-t border-white/[0.08] list-none">
                         {pillar.deliverables.map((item) => (
                           <li
                             key={item}
@@ -129,10 +129,10 @@ export function ProcessSection() {
             </div>
 
             <div className="relative p-6 sm:p-8">
-              {/* Glowing horizontal beam on desktop */}
+              {/* Glowing horizontal beam aligned through the center of 01 / 02 / 03 badges */}
               <div
                 aria-hidden="true"
-                className="hidden md:block absolute top-[3.1rem] left-16 right-16 h-[1px] bg-gradient-to-r from-[#FF6B35]/60 via-[#F59E0B]/50 to-[#10B981]/60"
+                className="hidden md:block absolute top-[calc(4.375rem+1px)] left-12 right-12 h-[1px] bg-gradient-to-r from-[#FF6B35]/60 via-[#F59E0B]/50 to-[#10B981]/60"
               />
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
